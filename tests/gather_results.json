@@ -1,9 +1,9 @@
 {
  "results": [
   {
-   "name": "data-driven catalog loaded: 50 gathered + crafted items, 33 nodes",
+   "name": "data-driven catalog loaded: 50 gathered + crafted items, 49 nodes (39 in the valley, 10 in the regions)",
    "ok": true,
-   "detail": "220 items, 39 nodes"
+   "detail": "220 items, 49 nodes"
   },
   {
    "name": "1. find a branch (hand)",

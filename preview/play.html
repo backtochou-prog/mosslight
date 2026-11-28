@@ -171,7 +171,7 @@ const BASE = new Uint32Array(768 * 480);
 // frame-time breakdown (smoothed ms per section), shown in Settings › Performance and read by the tests
 const FT = { s: {}, mark(k, t0) { const t = performance.now(); this.s[k] = (this.s[k] || 0) * .9 + (t - t0) * .1; return t; } }; window.FT = FT;
 const UIW = { get Gather() { return Gather; }, get Fishing() { return Fishing; }, get Sound() { return window.Sound; }, get Camera() { return Camera; }, get Player() { return Player; }, get Survival() { return Survival; }, get WorldClock() { return WorldClock; }, get SeasonState() { return SeasonState; }, get DATA() { return DATA; },
-  tab: () => DATA.keyframes[SeasonState.season].tables[2],          // screen-space UI is always drawn in daylight colours
+  tab: () => (k => k.tables[k.names.indexOf('noon')])(DATA.keyframes[SeasonState.season]),          // screen-space UI is always drawn in daylight colours
   touchOn: () => Touch.enabled, frameMs: () => FRAME_MS,
   save: () => !!Survival.SaveState.save(), saveProblem: () => (Survival.SaveState.problems || [])[0] || null, newGame: () => { const SS = Survival.SaveState; try { const m = localStorage.getItem(SS.KEY); if (m) localStorage.setItem(SS.KEY + '.previous', m); for (const k of ['', '.bak', '.tmp']) localStorage.removeItem(SS.KEY + k); } catch (_) {} location.search = '?new=1'; },
   load: () => { try { return !!Survival.SaveState.load(); } catch (_) { return false; } },
@@ -467,7 +467,7 @@ function frame(now) {
   const { table, darkness } = tableAt(season, hour);
   let tab = gradeTable(table, World.dark() ? 'clear' : WeatherState.kind, World.dark() ? 0 : WeatherState.intensity, ev);
   if (WeatherState.prevIntensity > 0.01) { const prev = gradeTable(table, WeatherState.prevKind, WeatherState.prevIntensity, ev); tab = tab.map((c, i) => lerp3(c, prev[i], WeatherState.prevIntensity * 0.5)); }
-  const dayTab = DATA.keyframes[season].tables[2];
+  const dayTab = (k => k.tables[k.names.indexOf('noon')])(DATA.keyframes[season]);
   const evl = ev && DATA.evlayers[ev.name]; const idx = evl ? evl.idx : DATA.idx[season], night = DATA.night, d = img.data;
   // shadows: a live layer. Length follows the sun: short at noon, long toward golden hour, gone by night.
   const kf = DATA.keyframes[season]; const hs = kf.hours; const sunT = (() => { if (hour < hs[0] || hour > hs[5]) return 0; const noonH = hs[2]; const span = hour < noonH ? noonH - hs[0] : hs[4] - noonH; return Math.min(1, Math.abs(hour - noonH) / span); })();
@@ -648,13 +648,18 @@ const World = { current: 'valley', reg: null, home: null, cache: {}, busy: false
   // the valley's systems answer "nothing here" while you are away
   gate() { const g = (o, k, v) => { if (!o || typeof o[k] !== 'function') return; const f = o[k]; o[k] = function (...a) { return World.away() ? (typeof v === 'function' ? v.apply(this, a) : v) : f.apply(this, a); }; };
     const no = () => {}, none = () => null;
-    g(Gather.Nodes, 'nearest', none); g(Gather.Nodes, 'visible', () => false);
+    { const N = Gather.Nodes, here = n => (n.def.region || 'valley') === World.current, near = N.nearest, vis = N.visible;          /* nodes live where their region says */
+      N.nearest = function (...a) { const all = this.list; this.list = all.filter(here); try { return near.apply(this, a); } finally { this.list = all; } };
+      N.visible = function (n) { return here(n) && vis.call(this, n); }; }
     g(Monsters, 'nearest', none); g(Monsters.render, 'items', no); g(Monsters, 'tick', no); g(Monsters, 'spawn', none);          /* the night creatures belong to the valley */
     g(Social, 'nearest', none); g(Social.render, 'items', no); g(Social.render, 'drawWorld', no);
     g(Festival, 'nearest', none); g(Festival, 'blocked', () => false); g(Festival.render, 'world', no); g(Festival.render, 'fx', no);
     g(Build, 'nearest', none); g(Build.render, 'ground', no); g(Build.render, 'items', no); g(Build.render, 'roofs', no); g(Build.render, 'ghost', no);
     g(Build, 'lights', () => []); g(Build, 'sheltered', () => false); g(Build, 'place', () => ({ ok: false, reason: 'You can only build in the valley.' }));
-    g(Fishing, 'nearest', none); g(Fishing.render, 'water', no); g(Fishing.render, 'sign', no); } };
+    g(Fishing, 'nearest', (x, y) => { const R = World.reg; if (!R || !R.fishing) return null;          /* the tarn and the black pool have their own fish */
+      for (let r = 4; r <= 24; r += 2) for (let a = 0; a < 16; a++) { const dx = Math.cos(a * .3927), dy = Math.sin(a * .3927), xx = Math.round(x + dx * r), yy = Math.round(y + dy * r);
+        if (xx >= 0 && yy >= 0 && xx < 768 && yy < 480 && (CLS[DATA.idx[SeasonState.season][yy * 768 + xx]] & 2)) { const w = { x: xx, y: yy, dx, dy, d: r }; return { id: 'fish:region', label: R.fishing.label, x: xx, y: yy, r: 30, buildAct: () => Fishing.openAt(R.fishing.habitat, 'shore', w) }; } }
+      return null; }); g(Fishing.render, 'water', no); g(Fishing.render, 'sign', no); } };
 window.World = World;
 boot().catch(e => { const m = document.getElementById('loadmsg'); if (m) m.textContent = 'The journal would not open: ' + e.message + '. Try reloading the page.'; console.error(e); });
 </script>

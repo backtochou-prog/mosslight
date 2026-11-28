@@ -90,7 +90,7 @@ def export(rid, lib, tiles):
     Image.fromarray(col * 255, 'L').save(os.path.join(out, 'collision.png'))
     json.dump({'id': rid, 'dark': bool(sc.dark), 'width': W, 'height': H, 'playable': sc.playable, 'spawn': sc.spawn,
                'interactables': sc.interactables, 'layers': layers, 'shadows': shadows, 'night_layer': 'night_idx.png', 'depth': depth,
-               'collision': 'collision.png',
+               'collision': 'collision.png', 'fishing': getattr(sc, 'fishing', None),
                'lights': [{'x': L.x, 'y': L.y, 'radius': L.radius, 'color': L.color, 'intensity': L.intensity, 'kind': light_kind(L)} for L in sc.lights]},
               open(os.path.join(out, 'region.json'), 'w'))
     print(rid, 'exported; blocked %', round(col.mean() * 100, 1), sorted(os.listdir(out)))

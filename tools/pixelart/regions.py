@@ -50,8 +50,9 @@ def fill(ts, which):
                 if (x * 7 + y * 13) % 3: v, n = np.unique(nb[:, y, x], return_counts=True); a[y, x] = v[n.argmax()]
             big = np.tile(a, (H // h + 1, W // w + 1))[:H, :W].copy()
             v, n = np.unique(big, return_counts=True); base = v[n.argmax()]
-            keep = wobble(sum(map(ord, ts + which)) % 97 + 5, 22.0) > 0.12               # marks only in loose drifts: a repeating grid of them reads as wallpaper
-            big[(big != base) & ~keep] = base
+            if (ts, which) != ('ts_heather3', 'l'):                                       # heather is all texture: its florets stay
+                keep = wobble(sum(map(ord, ts + which)) % 97 + 5, 22.0) > 0.12           # marks only in loose drifts: a repeating grid of them reads as wallpaper
+                big[(big != base) & ~keep] = base
             _FILL[key] = big
             return _FILL[key]
     raise KeyError(key)
@@ -165,20 +166,21 @@ def build_highland(lib) -> Scene:
     sc.terrain_style = 'pixellab'; sc.playable = (32, 48, 704, 400)
     # the path: up from the valley (south-west), through the gap in the cliff, on to the summit; a branch to the ring
     path = trail([(170, 470), (200, 420), (250, 372), (330, 336), (412, 306), (430, 270), (470, 236), (530, 196), (566, 150), (588, 128)], 7, 3)
-    path |= trail([(470, 236), (400, 214), (320, 196), (250, 178)], 6, 5)
+    path |= trail([(470, 236), (400, 226), (330, 222), (278, 216)], 6, 5)
     stone = blobs([(110, 340, 52, 36), (676, 232, 60, 40), (700, 118, 44, 30), (96, 118, 50, 34), (384, 92, 40, 26), (560, 420, 40, 24)], 11)
     heather = blobs([(170, 250, 60, 30), (300, 392, 56, 30), (520, 430, 44, 22), (330, 140, 44, 22), (660, 170, 34, 20), (60, 220, 34, 26), (440, 360, 30, 18)], 13)
     tarn = blobs([(604, 344, 62, 34), (650, 362, 34, 22)], 17, amp=0.25)
     deep = blobs([(612, 346, 34, 16)], 19, amp=0.2)
     CLIFF_Y = 280
     # the elevation steps: a long face across the map with one gap where the path climbs, and a higher crag
-    c1 = cliff(36, 404, CLIFF_Y, 24, 61); c2 = cliff(452, 740, CLIFF_Y - 6, 24, 63); c3 = cliff(52, 300, 126, 18, 65)
+    c1 = cliff(36, 404, CLIFF_Y, 24, 61); c2 = cliff(452, 740, CLIFF_Y - 6, 24, 63); c3 = cliff(52, 214, 118, 18, 65)
     faces = [c for c in (c1, c2, c3)]
     scree = blobs([(x, CLIFF_Y + 24, 36, 10) for x in (90, 210, 300, 520, 640)], 23) & ~path
     def ground(scene):
         season = scene.season
         a = fill('ts_heath3', 'u').copy()
         a[heather] = fill('ts_heather3', 'l')[heather]
+        a[heather & grow(~heather, 1)] = PAL.ramp('flower_p')[0]                          # a soft darker rim: the heather sits in the heath
         a[scree] = fill('ts_heather3', 'u')[scree]
         a[stone] = fill('ts_heath3', 'l')[stone]
         d = fill('ts_grass_dirt3', 'l') if os.path.exists(os.path.join(SRC, 'ts_grass_dirt3')) else None
@@ -193,13 +195,13 @@ def build_highland(lib) -> Scene:
     # where the faces end, the rock breaks into boulders; one jutting buttress on each long face
     for (nm, x, y, fl) in (('cliff_1', 392, CLIFF_Y + 18, False), ('cliff_0', 470, CLIFF_Y + 12, True), ('rock_l0', 46, CLIFF_Y + 16, False),
                            ('rock_m1', 734, CLIFF_Y + 10, True), ('cliff_0', 190, CLIFF_Y + 18, False), ('cliff_1', 610, CLIFF_Y + 12, True),
-                           ('rock_m0', 300, 142, False), ('rock_s2', 60, 140, True)):
+                           ('rock_m0', 222, 136, False), ('rock_s2', 60, 132, True)):
         sc.add(lib[nm], x, y, flip=fl)
     put_all(sc, lib, [
         # THE SUMMIT: the cairn where the path ends, a lone wind pine on the crag beside it, heather in the cracks
         ('cairn', 590, 122), ('wind_pine_0', 636, 104, True), ('heather_0', 612, 134), ('rock_s1', 566, 128), ('juniper_0', 552, 108),
         # THE STANDING STONES on the high plateau: nobody remembers who raised them
-        ('menhir_ring', 236, 172), ('heather_1', 196, 188), ('tuft_2', 280, 186), ('patch_blue', 210, 152),
+        ('menhir_ring', 246, 210), ('heather_1', 204, 226), ('tuft_2', 292, 222), ('patch_blue', 222, 190),
         # pines come in small wind-shaped groups, never in rows
         ('wind_pine_1', 92, 232), ('wind_pine_0', 128, 214, True), ('wind_pine_1', 676, 424, True), ('wind_pine_0', 712, 398),
         ('wind_pine_1', 470, 86), ('wind_pine_0', 66, 410, True), ('pine_0', 40, 120), ('pine_1', 734, 210, True),
@@ -219,14 +221,13 @@ def build_highland(lib) -> Scene:
     sc.interactables = [
         {'id': 'to_valley', 'label': 'Walk down to the valley', 'x': 176, 'y': 452, 'r': 26, 'travel': ['valley', 104, 100], 'text': 'The trail drops back toward the trees.'},
         {'id': 'cairn', 'label': 'Read the cairn', 'x': 590, 'y': 130, 'r': 24, 'activity': 'inspect', 'text': 'Every stone was carried up here by someone. The top one is newer than the rest.'},
-        {'id': 'menhirs', 'label': 'Walk among the stones', 'x': 236, 'y': 182, 'r': 34, 'activity': 'inspect', 'text': 'Five stones, one fallen. Their shadows meet at the centre at noon.'},
-        {'id': 'hl_stones', 'label': 'Gather stones', 'x': 110, 'y': 348, 'r': 30, 'activity': 'gather_stones', 'text': 'Frost has split the rock into good flat pieces.'},
-        {'id': 'hl_stones2', 'label': 'Gather stones', 'x': 676, 'y': 244, 'r': 30, 'activity': 'gather_stones', 'text': 'Loose stones at the foot of the shelf.'},
+        {'id': 'menhirs', 'label': 'Walk among the stones', 'x': 246, 'y': 220, 'r': 34, 'activity': 'inspect', 'text': 'Five stones, one fallen. Their shadows meet at the centre at noon.'},
         {'id': 'tarn', 'label': 'Look into the tarn', 'x': 580, 'y': 352, 'r': 30, 'activity': 'inspect', 'text': 'Cold, clear water. You can see the bottom, and then you cannot.'},
     ]
     sc.spawn = [190, 428]
+    sc.fishing = {'habitat': 'lake', 'label': 'Fish the tarn'}
     # the stones keep a faint glow after dark
-    for (x, y) in ((214, 160), (240, 154), (262, 166), (226, 184)): sc.lights.append(Light(x, y, 12, color=(0.62, 0.86, 0.95), intensity=0.45))
+    for (x, y) in ((224, 198), (250, 192), (272, 204), (236, 222)): sc.lights.append(Light(x, y, 12, color=(0.62, 0.86, 0.95), intensity=0.45))
     return sc
 
 
@@ -292,9 +293,9 @@ def build_cave(lib) -> Scene:
         {'id': 'pool', 'label': 'Kneel by the pool', 'x': 404, 'y': 186, 'r': 30, 'activity': 'inspect', 'text': 'Your lantern finds no bottom. Something small and pale turns away.'},
         {'id': 'shrine', 'label': 'Examine the shrine', 'x': 624, 'y': 118, 'r': 28, 'activity': 'inspect', 'text': 'The same spiral as the stone in the lake. The crystal is warm.'},
         {'id': 'pocket', 'label': 'Look closer', 'x': 104, 'y': 104, 'r': 22, 'activity': 'inspect', 'text': 'A pocket of violet crystal no lantern has touched before yours.'},
-        {'id': 'cave_stones', 'label': 'Gather stones', 'x': 340, 'y': 380, 'r': 26, 'activity': 'gather_stones', 'text': 'Fallen rock, sharp-edged. Good stone.'},
     ]
     sc.spawn = [384, 420]
+    sc.fishing = {'habitat': 'reservoir', 'label': 'Fish the black pool'}
     for (x, y) in ((150, 212), (210, 248), (98, 96)): sc.lights.append(Light(x, y, 44, color=(0.62, 0.78, 1.0), intensity=0.75))
     for (x, y) in ((594, 290), (640, 304)): sc.lights.append(Light(x, y, 42, color=(0.52, 1.0, 0.9), intensity=0.7))
     sc.lights.append(Light(624, 92, 40, color=(0.7, 0.9, 1.0), intensity=0.8))

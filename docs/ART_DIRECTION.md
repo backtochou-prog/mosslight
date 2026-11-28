@@ -107,3 +107,19 @@ and PixelLab ground textures, with marks gathered in loose drifts, never a repea
   lantern helps).
 
 Tests: `tests/biome_tests.js` (16 checks).
+
+### Part 2 follow-up: rough edges and gameplay in the regions
+
+**Fixes.**
+- Heather keeps its full floret texture, with a soft darker rim.
+- The standing-stone ring moved into the open, and the crag above it is shorter.
+- The marsh pools stay dark and still at runtime (the moving-water pass skips them).
+- The night is darkest in the small hours: a deep-night keyframe holds full dark until a couple of hours before
+  dawn. Before, it peaked at nightfall and lightened all the way to morning.
+
+**Gameplay in the regions.**
+- Gathering nodes carry a `region` (tools/build_items.py) and only appear there:
+  - Highlands: scree, an iron and quartz shelf, upland moss, a feather by the cairn, and a starshard in the ring on
+    clear nights.
+  - Cave: a crystal seam, the violet pocket, glowing spores, cave mushrooms, and fallen rock.
+- You can fish the tarn (lake fish) and the black pool (the reservoir's cave fish).

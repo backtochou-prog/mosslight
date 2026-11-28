@@ -18,14 +18,15 @@ from .palette import PAL, FAMILIES, SEASON_OVERRIDES, NIGHT_OVERRIDES, lerp, cla
 EMISSIVE = ('lantern_glass', 'tent_interior', 'fire', 'ember', 'firefly', 'eyes', 'glowshroom', 'moonlight')
 SKY = ('haze_far', 'haze_near', 'mist')
 
-# keyframe hours per season: dawn, morning, noon, golden, twilight, night
+# keyframe hours per season: deep night (full dark held through the small hours), dawn, morning, noon, golden,
+# twilight, night. Without the first one the dark peaked at nightfall and lightened all the way to dawn.
 KEY_HOURS = {
-    'spring': [5.5, 8.0, 13.0, 18.5, 20.0, 22.0],
-    'summer': [4.5, 7.0, 13.0, 20.0, 21.5, 23.0],
-    'autumn': [6.5, 9.0, 13.0, 17.0, 18.5, 20.5],
-    'winter': [7.5, 10.0, 13.0, 15.5, 17.0, 19.0],
+    'spring': [3.0, 5.5, 8.0, 13.0, 18.5, 20.0, 22.0],
+    'summer': [2.5, 4.5, 7.0, 13.0, 20.0, 21.5, 23.0],
+    'autumn': [4.0, 6.5, 9.0, 13.0, 17.0, 18.5, 20.5],
+    'winter': [5.0, 7.5, 10.0, 13.0, 15.5, 17.0, 19.0],
 }
-KEY_NAMES = ['dawn', 'morning', 'noon', 'golden', 'twilight', 'night']
+KEY_NAMES = ['night', 'dawn', 'morning', 'noon', 'golden', 'twilight', 'night']
 # ambient darkness per keyframe: drives emissive brightness and light pools
 DARKNESS = {'dawn': 0.45, 'morning': 0.0, 'noon': 0.0, 'golden': 0.12, 'twilight': 0.62, 'night': 1.0}
 

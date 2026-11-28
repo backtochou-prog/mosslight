@@ -33,17 +33,17 @@
   {
    "name": "a calm still scene changes under 1.5% of its pixels per quarter second (the fire and breeze only)",
    "ok": true,
-   "detail": "calm 0.53%, breezy 1.24%"
+   "detail": "calm 0.49%, breezy 1.19%"
   },
   {
    "name": "pond rows: no runtime striping beyond the painted ripple lines of the PixelLab water tile (≤ 40% of pixels differ sharply from the row above)",
    "ok": true,
-   "detail": "3.5%"
+   "detail": "3.2%"
   },
   {
    "name": "night still runs at 240 game-min per real-min; midday runs at about 93",
    "ok": true,
-   "detail": "noon 93.0, night 238.0"
+   "detail": "noon 94.1, night 239.2"
   },
   {
    "name": "spring daylight lasts about 8 real minutes (420-540 s) and a whole day about 11",

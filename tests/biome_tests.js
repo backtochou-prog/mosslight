@@ -27,8 +27,8 @@ const ck = (n, ok, d) => { total++; if (!ok) fails++; console.log((ok ? 'PASS ' 
   ck('the cliff is a real step: a band of blocked ground across the map', r >= 8, r + ' blocked rows');
   r = await ev(() => { const s = DATA.play.spawn, t = DATA.play.interactables.find(i => i.id === 'cairn'); let x = s[0], y = s[1]; const seen = new Set([x + ',' + y]); const q = [[x, y]]; while (q.length) { const [a, c] = q.shift(); if (Math.hypot(a - t.x, c - t.y) < 20) return true; for (const [dx, dy] of [[4, 0], [-4, 0], [0, 4], [0, -4]]) { const k = (a + dx) + ',' + (c + dy); if (!seen.has(k) && !Player.blocked(a + dx, c + dy)) { seen.add(k); q.push([a + dx, c + dy]); } } } return false; });
   ck('from where you arrive you can walk through the gap in the cliff to the summit cairn', r, r);
-  r = await ev(() => [Gather.Nodes.nearest(300, 300), Monsters.nearest(300, 300), Build.nearest(300, 300), Fishing.nearest(600, 350), Build.lights().length, Build.place('spikes', { cx: 10, cy: 10, x: 160, y: 160 }).ok]);
-  ck('the valley\'s systems stay home: no gather nodes, creatures, buildings, fishing or building here', r.slice(0, 5).every(v => !v) && r[5] === false, JSON.stringify(r));
+  r = await ev(() => [Gather.Nodes.nearest(300, 300), Monsters.nearest(300, 300), Build.nearest(300, 300), ((Fishing.nearest(600, 350) || {}).id === 'fish:region' ? null : 'valley fishing'), Build.lights().length, Build.place('spikes', { cx: 10, cy: 10, x: 160, y: 160 }).ok]);
+  ck('the valley\'s systems stay home: no valley nodes, creatures, buildings or valley fishing here', r.slice(0, 5).every(v => !v) && r[5] === false, JSON.stringify(r));
   await ev(() => { Survival.Clock.setHour(23); }); await p.waitForTimeout(300);
   r = await ev(() => { M = Monsters; M.Director.t = 0; for (let i = 0; i < 200; i++) M.tick(.05); return M.list.length; });
   ck('no night creatures spawn in the highlands', r === 0, r);
@@ -50,6 +50,18 @@ const ck = (n, ok, d) => { total++; if (!ok) fails++; console.log((ok ? 'PASS ' 
   r = await ev(() => { let w = 0; for (let i = 0; i < DATA.col.length; i++) w += DATA.col[i] ? 1 : 0; return Math.round(w / DATA.col.length * 100); });
   ck('the cave is mostly rock: chambers and tunnels, not an open field', r > 60, r + '% blocked');
 
+  // ---- the regions' own gathering and fishing
+  r = await ev(() => { const a = Gather.Nodes.nearest(340, 382), b = Gather.Nodes.nearest(338, 238); return [a && a.def.id, b && b.def.region]; });
+  ck('the cave has its own gathering (fallen rock, crystal seams, spores); valley nodes are not here', r[0] === 'cv_rubble' && (r[1] === undefined || r[1] === 'cave' || r[1] === null), r.join());
+  r = await ev(() => { const f = Fishing.nearest(404, 182); if (!f) return null; Player.setPos(404, 182); f.buildAct(); const c = Fishing.cast(); const out = [f.label, Fishing.S.habitat, c.ok]; Fishing.S.state = 'idle'; return out; });
+  ck('you can fish the black pool, and its fish are the cave fish', r && r[0] === 'Fish the black pool' && r[1] === 'reservoir' && r[2], JSON.stringify(r));
+  await go('highland', [560, 352]);
+  r = await ev(() => { const f = Fishing.nearest(560, 352), n = Gather.Nodes.nearest(110, 356); return [f && f.label, n && n.def.id]; });
+  ck('the highlands have a tarn to fish and scree to gather', r[0] === 'Fish the tarn' && r[1] === 'hl_scree', r.join());
+  await go('valley', [300, 318]);
+  r = await ev(() => { const n = Gather.Nodes.nearest(338, 238); return [n && n.def.id, Gather.Nodes.list.filter(n => Gather.Nodes.visible(n) && n.def.region).length]; });
+  ck('back home the valley nodes return and the region nodes stay in their regions', r[0] === 'stones_outcrop' && r[1] === 0, r.join());
+  await go('cave', [384, 420]);
   // ---- saving away from home
   await ev(() => { Player.setPos(384, 400); Survival.SaveState.save(); });
   await p.goto(`http://127.0.0.1:${PORT}/preview/play.html?lab=1`); await p.waitForFunction(() => window.World && DATA.player, null, { timeout: 90000 });

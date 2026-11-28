@@ -3,7 +3,7 @@
   {
    "name": "moves E",
    "ok": true,
-   "detail": "94.1 px"
+   "detail": "94.7 px"
   },
   {
    "name": "moves W",
@@ -13,12 +13,12 @@
   {
    "name": "moves N",
    "ok": true,
-   "detail": "93.4 px"
+   "detail": "94.7 px"
   },
   {
    "name": "moves S",
    "ok": true,
-   "detail": "94.1 px"
+   "detail": "93.4 px"
   },
   {
    "name": "moves NE",
@@ -33,7 +33,7 @@
   {
    "name": "moves SE",
    "ok": true,
-   "detail": "94.5 px"
+   "detail": "93.7 px"
   },
   {
    "name": "moves SW",
@@ -43,7 +43,7 @@
   {
    "name": "diagonal speed == cardinal speed",
    "ok": true,
-   "detail": "cardinal 93.9 px, diagonal 94.6 px over 1.5 s"
+   "detail": "cardinal 94.2 px, diagonal 94.4 px over 1.5 s"
   },
   {
    "name": "stops without sliding",
@@ -98,7 +98,7 @@
   {
    "name": "behind oak trunk: partially hidden",
    "ok": true,
-   "detail": "36% of player visible"
+   "detail": "34% of player visible"
   },
   {
    "name": "in front of oak trunk: fully visible",
@@ -177,7 +177,7 @@
   {
    "name": "frame cost (software Chromium, 640x360 at 3x)",
    "ok": true,
-   "detail": "17.2 ms/frame"
+   "detail": "17.0 ms/frame"
   },
   {
    "name": "no page errors",

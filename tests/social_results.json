@@ -43,7 +43,7 @@
   {
    "name": "later, ordinary talk recalls the advice with its real content",
    "ok": true,
-   "detail": "You told me to go in daylight, and come back before dusk. Daylight only, like you said! I found the blue moss! It doesn't glow in the day. I'm going back to see it glow. || I'm trying to sit still. || How's it going? || I have learned the ground has at least seven textures. So, badly. || This hat's name is Fennel. Don't tell anyone. Hats get embarrassed."
+   "detail": "You told me to go in daylight, and come back before dusk. Daylight only, like you said! I found the blue moss! It doesn't glow in the day. I'm going back to see it glow. || Everything smells unwrapped. Mushrooms are going to arrive. I can feel it in my hat. || I'm trying to sit still. || How's it going? || I have learned the ground has at least seven textures. So, badly."
   },
   {
    "name": "a personal detail told to Pip comes back days later, tied to what you did today",
@@ -63,7 +63,7 @@
   {
    "name": "the same character greets differently by hour, weather and absence",
    "ok": true,
-   "detail": "Nera is watching the mist lift. || Rain makes every channel look like it has a plan. Give it an hour. It doesn't. || That knock came from below the bank. || I brought tea. It tastes like bark. || I brought tea. It tastes like bark."
+   "detail": "Nera is watching the mist lift. || I brought tea. It tastes like bark. || That knock came from below the bank. || I brought tea. It tastes like bark. || I brought tea. It tastes like bark."
   },
   {
    "name": "chatting over several days does not repeat itself back to back",

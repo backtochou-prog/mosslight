@@ -149,7 +149,7 @@ function frame(now) {
   const { table, darkness } = tableAt(season, hour);
   let tab = gradeTable(table, WeatherState.kind, WeatherState.intensity, ev);
   if (WeatherState.prevIntensity > 0.01) { const prev = gradeTable(table, WeatherState.prevKind, WeatherState.prevIntensity, ev); tab = tab.map((c, i) => lerp3(c, prev[i], WeatherState.prevIntensity * 0.5)); }
-  const dayTab = DATA.keyframes[season].tables[2];
+  const dayTab = (k => k.tables[k.names.indexOf('noon')])(DATA.keyframes[season]);
   const evl = ev && DATA.evlayers[ev.name]; const idx = evl ? evl.idx : DATA.idx[season], night = DATA.night, d = img.data;
   // shadows: a live layer. Length follows the sun: short at noon, long toward golden hour, gone by night.
   const kf = DATA.keyframes[season]; const hs = kf.hours; const sunT = (() => { if (hour < hs[0] || hour > hs[5]) return 0; const noonH = hs[2]; const span = hour < noonH ? noonH - hs[0] : hs[4] - noonH; return Math.min(1, Math.abs(hour - noonH) / span); })();
