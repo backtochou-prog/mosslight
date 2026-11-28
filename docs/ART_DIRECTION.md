@@ -44,3 +44,34 @@ from the shared palette in `tools/pixelart/palette.py`, and follows the same rul
 ## Fast look while working
 `python3 tools/preview_camp.py [night|summer|autumn|winter]` renders the valley in ~20 s to `/tmp/camp_*.png`.
 Full build: `tools/build_scene.py`, `tools/build_atmosphere.py`, `tools/build_play.py` (in that order).
+
+## Biomes, part 1: woodland and lakeside (Prompt 20)
+
+The valley is one map, so each biome is a region with its own ground, species, objects and light.
+
+**Ground** (`pl_terrain._organic`). Wherever only grass, forest floor and water meet, the ground is cut at pixel
+resolution from smooth fields, so the edges are organic and never 16 px steps.
+- Forest floor: the darkest grass, with broad cool patches. No repeating specks.
+- Water: a deep heart, a lighter shallow band along every bank, and a dark wet line on the land side.
+- Paths keep their Wang shapes, but their verges take the surrounding ground, so a path through the woods is edged
+  by forest floor, not meadow grass.
+
+**Woodland identities** (`species()` in `scene_clearing.py`):
+
+| Region | Character |
+|---|---|
+| North birch grove | white trunks and airy crowns, firs where it meets the stony rise |
+| South and west deep wood | tall grey-trunked beeches among old oaks |
+| Meadow edge | the familiar oaks and rowans |
+
+- **Forest floor:** roots, leaf drifts, fallen branches, mossy stumps and mushrooms, at most one per deep-wood tree,
+  and many trees get nothing.
+- **The hidden glade:** a pool of light in the west wood around an ancient hollow oak, with wood sorrel, mushrooms
+  and a mossy stump. Nothing points to it.
+
+**Lakeside.** Stones half-sunk in the shallows, driftwood on the sand bank, water iris on the soft banks, and a carved
+standing stone off the far bank, seen from the dock.
+
+**Still to come:** marsh (it exists in the south-east but needs its own darker identity), rocky highlands and
+underground areas. Highlands and underground need the engine to support more than one map: the browser build
+hard-codes the single 768×480 valley in about 70 places.

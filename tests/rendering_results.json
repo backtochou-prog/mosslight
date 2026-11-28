@@ -18,32 +18,32 @@
   {
    "name": "canopy tone changes between neighbouring pixels stay moderate (≤ 25%: PixelLab leaf clumps carry more texture; the old noisy art was 21-40% at a third of the detail)",
    "ok": true,
-   "detail": "19.0%, canopy covers 21% of the map"
+   "detail": "16.4%, canopy covers 25% of the map"
   },
   {
    "name": "shadow field is soft: the biggest step between neighbouring pixels is small (≤ 0.22; a dithered edge jumps by 0.55-1)",
    "ok": true,
-   "detail": "max step 0.143, 53518 px of shade"
+   "detail": "max step 0.143, 53305 px of shade"
   },
   {
    "name": "no isolated shadow specks, and the long (evening) shade is no more than ~1.6x the noon shade",
    "ok": true,
-   "detail": "0 specks; noon 26818 px, long 38327 px"
+   "detail": "0 specks; noon 26645 px, long 37946 px"
   },
   {
    "name": "a calm still scene changes under 1.5% of its pixels per quarter second (the fire and breeze only)",
    "ok": true,
-   "detail": "calm 0.68%, breezy 1.13%"
+   "detail": "calm 0.52%, breezy 1.23%"
   },
   {
    "name": "pond rows: no runtime striping beyond the painted ripple lines of the PixelLab water tile (≤ 40% of pixels differ sharply from the row above)",
    "ok": true,
-   "detail": "3.4%"
+   "detail": "3.8%"
   },
   {
    "name": "night still runs at 240 game-min per real-min; midday runs at about 93",
    "ok": true,
-   "detail": "noon 93.0, night 240.0"
+   "detail": "noon 93.0, night 240.1"
   },
   {
    "name": "spring daylight lasts about 8 real minutes (420-540 s) and a whole day about 11",

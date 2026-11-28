@@ -43,6 +43,7 @@ def build(lib) -> Scene:
         nb = sum(p[1 + dy:p.shape[0] - 1 + dy, 1 + dx:p.shape[1] - 1 + dx].astype(int) for dy in (-1, 0, 1) for dx in (-1, 0, 1) if (dx, dy) != (0, 0))
         mm.m[f & (nb <= 3)] = GRASS
     mm.metaball([(12, 10, 2.5)], FOREST)
+    mm.metaball([(4.2, 17.4, 2.9), (5.8, 18.6, 2.0), (2.8, 18.8, 1.8)], GRASS, threshold=0.85)     # THE HIDDEN GLADE: a small clearing deep in the west woods
     mm.metaball([(18.6, 17.2, 2.2), (15.6, 16.2, 1.6), (20.6, 17.6, 1.6), (12.6, 16.0, 1.2)], DIRT, threshold=0.9)    # the trodden camp ground
     # paths: the main way to the dock (widening at the camp), the narrow climb to the ruin
     main = Path([(4.5, 30.5), (6.5, 27), (9.5, 24), (13.5, 21.5), (17.5, 19.5), (22, 18.6), (26.5, 19.2), (30, 18.4), (33, 17.2)],
@@ -61,6 +62,7 @@ def build(lib) -> Scene:
             if mm.m[ty, tx] != GRASS: continue
             dd = clearing_dist(tx, ty); n = _vn(tx * 16, ty * 16, 120.0, 17) + (_vn(tx * 16, ty * 16, 48.0, 23) - .5) * .35
             if math.hypot(tx - 19, (ty - 16.5) * 1.3) < 6.5: continue                     # the camp stays in the light
+            if math.hypot(tx - 4.4, ty - 18) < 2.6: continue                               # so does the hidden glade: a pool of light in the dark wood
             if dd > -1.6 or n > 0.62: sh[ty, tx] = True
     for _ in range(2):                                                                     # round the patches: no lone squares, no pinholes
         p_ = np.pad(sh, 1); nb = sum(p_[1 + dy:p_.shape[0] - 1 + dy, 1 + dx:p_.shape[1] - 1 + dx].astype(int) for dy in (-1, 0, 1) for dx in (-1, 0, 1) if (dx, dy) != (0, 0))
@@ -79,6 +81,9 @@ def build(lib) -> Scene:
     # leaf litter builds up under the big trees at the edge
     for (x, y, r) in ((13, 13, 3), (7.5, 9.5, 3), (27, 7.5, 3), (20.5, 26, 3), (38.5, 19, 2), (6, 21, 2.5)):
         mm.litter_disc(x, y, r, 0.9)
+    for ty in range(mm.h + 1):                                       # the hidden glade is light grass: a pool of sun in the dark wood
+        for tx in range(mm.w + 1):
+            if math.hypot(tx - 4.4, (ty - 18.0) * 1.1) < 2.6 and mm.m[ty, tx] in (WORN, FOREST): mm.m[ty, tx] = GRASS
     # THE STONY RISE (north-west): the valley's bones come to the surface; bare rock shelves, a mossy step, thin soil
     # THE SEDGE MARSH (south-east, where the river spreads out below the bridge): mud flats, standing pools
     mm.metaball([(37.6, 27.4, 2.6), (39.6, 29.4, 2.2), (46.0, 26.8, 2.4), (46.8, 29.6, 2.2), (44.2, 25.2, 1.4)], MUD, threshold=0.85)
@@ -151,14 +156,30 @@ def build(lib) -> Scene:
     ctx.place('rowan_0', 418, 186); sc.add(lib['flowers_b1'], 440, 198); sc.add(lib['flowers_w0'], 400, 196); sc.add(lib['tuft_1'], 426, 194)
     sc.add(lib['branch_0'], 236, 222)                                   # a branch fallen under the big oak, clear of the woodpile
 
+    # THE HIDDEN GLADE - an ancient hollow oak alone in a ring of light, wood sorrel and mushrooms at its roots,
+    # a mossy stump where someone once sat. Found by walking into the west woods; nothing points to it.
+    put('ancient_oak', 66, 284)
+    for (nm, x, y, fl) in (('stump_moss_1', 36, 300, False), ('sorrel_0', 48, 300, False), ('sorrel_1', 92, 296, True), ('sorrel_0', 84, 306, False),
+                           ('shrooms_tan', 104, 284, False), ('shrooms_red', 28, 274, True), ('fern_a', 112, 268, False), ('fern_c', 22, 292, True)):
+        put(nm, x, y, fl)
+    sc.add(lib['gd_leafbed_0'], 60, 312, layer='ground'); sc.add(lib['gd_leafbed_1'], 98, 314, layer='ground')
+    ctx.keepouts += [(70, 296, 58), (56, 350, 34), (112, 348, 30)]        # the glade stays a glade, open to the south so its crowns don't hide it                                   # the glade stays a glade
     # ------------------------------------------------------------------ rules
+    # WOODLAND IDENTITIES - the woods are not one forest repeated:
+    #   north (toward the ruin): a light BIRCH GROVE, white trunks and airy crowns, firs where it meets the stony rise
+    #   south and west: the DEEP WOOD, tall grey-trunked beeches among old oaks, roots and fallen wood on a dark floor
+    #   the inner edge of the meadow keeps the familiar oaks and rowans, so the camp still sits in its own clearing
     def species(band, tx, ty, r_):
         ang = math.atan2(ty - 15.5, tx - 24); north = -2.6 < ang < -0.5
-        if band == 0: return r_.choice(['oak_0', 'oak_1', 'oak_2', 'oak_3', 'birch_0', 'birch_1', 'rowan_0'] if not north else ['oak_1', 'oak_3', 'pine_0', 'birch_0'])
-        return r_.choice(['pine_0', 'pine_1', 'oak_0', 'oak_2', 'oak_3'] if north else ['oak_0', 'oak_1', 'birch_1', 'pine_1', 'oak_2'])
+        if north:
+            if tx < 16: return r_.choice(['pine_0', 'pine_1', 'birch2_0', 'pine_new0'])
+            return r_.choice(['birch2_0', 'birch2_1', 'birch2_2', 'birch2_3', 'birch2_1'] if band else ['birch2_0', 'birch2_3', 'oak_1', 'rowan_0'])
+        if band == 0: return r_.choice(['oak_0', 'oak_1', 'oak_2', 'oak_3', 'beech_0', 'rowan_0'])
+        return r_.choice(['beech_0', 'beech_1', 'beech_2', 'oak_0', 'oak_2', 'beech_1'])
     def exclude(tx, ty):
         if ty < 4.4: return True
         if tx < 12.5 and ty < 9.5: return True                     # the stony rise is planted by hand
+        if math.hypot(tx - 4.4, ty - 18.2) < 4.2: return True          # the hidden glade is planted by hand
         if (tx > 35.5 and ty > 24.5): return True                   # so is the marsh
         for (rx, ry) in ((48, 9), (46, 11.5), (44, 13), (39.8, 21), (40.4, 23.5), (42, 25.6), (43.4, 27.6), (42.8, 29.5)):
             if math.hypot(tx - rx, ty - ry) < 4.6: return True
@@ -184,6 +205,25 @@ def build(lib) -> Scene:
     C.vegetation_cluster(ctx, 300, 150, 26, [('flowers_b', 2, 2), ('flowers_p', 2, 1), ('tallgrass_', 3, 1)], spacing=8, n=3)
     C.vegetation_cluster(ctx, 640, 400, 24, [('flowers_r', 2, 2), ('flowers_y', 2, 1)], spacing=8, n=3)
     C.foreground_frame(ctx)
+    # FOREST FLOOR - under the deep-wood trees: roots at a trunk's foot, drifts of leaves, a fallen branch, a stump,
+    # mushrooms in the damp. Sparse and grouped: one or two things per tree at most, many trees with nothing.
+    import random as _r
+    rr = _r.Random(77)
+    deep = [p for p in sc.placements if 'tree' in p.sprite.tags and p.layer == 'ysort' and clearing_dist(p.x / T, p.y / T) > 0.6 and p.sprite.name != 'ancient_oak']
+    for p in deep:
+        nm = p.sprite.name; beech = nm.startswith(('beech', 'oak'))
+        k = rr.random()
+        if beech and k < 0.28: ctx.place(rr.choice(['roots_0', 'roots_1', 'roots_2']), p.x + rr.choice((-14, 14)), p.y + 6)
+        elif k < 0.48: sc.add(lib[rr.choice(['gd_leafbed_0', 'gd_leafbed_1'])], p.x + rr.randint(-18, 18), p.y + rr.randint(6, 14), layer='ground')
+        elif k < 0.58: sc.add(lib[rr.choice(['fallen_branch_0', 'fallen_branch_1'])], p.x + rr.randint(-20, 20), p.y + rr.randint(8, 14), layer='ground')
+        elif k < 0.66: ctx.place(rr.choice(['stump_moss_0', 'stump_moss_2']), p.x + rr.choice((-22, 22)), p.y + rr.randint(4, 12))
+        elif k < 0.76: ctx.place(rr.choice(['shrooms_brown', 'shrooms_tan', 'shrooms_red']), p.x + rr.randint(-12, 12), p.y + rr.randint(4, 9))
+    # THE LAKESIDE - stones half-sunk in the shallows, a standing stone with a worn spiral off the far bank (a landmark
+    # seen from the dock), driftwood on the little sand bank, water iris where the bank is soft.
+    for (nm, x, y, fl) in (('lake_stone', 676, 222, False), ('rocks_shallow_0', 592, 222, False), ('rocks_shallow_1', 664, 300, True),
+                           ('rocks_shallow_2', 700, 186, False), ('driftwood_0', 622, 360, False), ('iris_0', 562, 236, False),
+                           ('iris_1', 574, 318, True), ('iris_2', 708, 260, False), ('iris_0', 690, 344, True)):
+        put(nm, x, y, fl)
     # GROUND DETAIL — small pieces in deliberate clusters at the feet of trees and rocks and along the path edges; the
     # camp ground and the dock landing stay quiet
     anchors = [(p.x, p.y, max(6, p.sprite.w * 0.3), 'tree' if 'tree' in p.sprite.tags else 'rock') for p in sc.placements if ('tree' in p.sprite.tags or 'rock' in p.sprite.tags) and p.layer == 'ysort']

@@ -113,17 +113,68 @@ def render(mm) -> Canvas:
             else:
                 x = others[0]; tile = sets[x][tuple('l' if k == x else 'u' for k in cls)]
             c.blit(tile, tx * T, ty * T)
-    if 's' in sets:
-        f = (mm.m == WORN).astype(np.float32)
-        from PIL import Image as _I
-        big = np.array(_I.fromarray(f, 'F').resize((W * T + 1, H * T + 1), _I.BILINEAR))[:H * T, :W * T]
-        yy, xx = np.mgrid[0:H * T, 0:W * T]
-        wob = np.vectorize(lambda x, y: value_noise(x, y, 9.0, 41))(xx[::2, ::2], yy[::2, ::2])
-        wob = np.repeat(np.repeat(wob, 2, 0), 2, 1)[:H * T, :W * T]
-        mask = (big + (wob - 0.5) * 0.45) > 0.5
-        dark = sets['s'][('l', 'l', 'l', 'l')].a
-        fill = np.tile(dark, (H, W))
-        G = PAL.ramp('grass')
-        sel = mask & np.isin(c.a, G)
-        c.a[sel] = fill[sel]
+    _organic(mm, c, sets)
     return c
+
+
+def _field(mm, sel, seed, amp=0.45, scale=9.0):
+    """A per-pixel field from a corner mask: bilinear between corners plus a gentle wobble; > 0.5 is inside."""
+    from PIL import Image as _I
+    from .noise import value_noise
+    H, W = mm.h * T, mm.w * T
+    big = np.array(_I.fromarray(sel.astype(np.float32), 'F').resize((W + 1, H + 1), _I.BILINEAR))[:H, :W]
+    yy, xx = np.mgrid[0:H:2, 0:W:2]
+    wob = np.vectorize(lambda x, y: value_noise(x, y, scale, seed))(xx, yy)
+    wob = np.repeat(np.repeat(wob, 2, 0), 2, 1)[:H, :W]
+    return big + (wob - 0.5) * amp
+
+
+def _grow(m, n):
+    from PIL import Image as _I, ImageFilter
+    im = _I.fromarray(m.astype(np.uint8) * 255)
+    for _ in range(n): im = im.filter(ImageFilter.MaxFilter(3))
+    return np.array(im) > 0
+
+
+def _organic(mm, c, sets):
+    """Ground at pixel resolution wherever only grass, shade, forest floor and water meet (paths, mud and sand keep
+    their Wang tiles): every region is cut from a smooth field, so edges are organic instead of 16 px steps.
+
+    - forest floor: the darkest grass, in broad cool patches of forest green, no repeating specks
+    - water: deep heart one step darker, a lighter shallow band along the banks, a bright lip at the very edge,
+      and a dark wet line on the land side where the bank drops
+    """
+    from .palette import PAL
+    from .noise import value_noise
+    G, WR, FO = PAL.ramp('grass'), PAL.ramp('water'), PAL.ramp('forest')
+    H, W = mm.h * T, mm.w * T
+    corner = np.vectorize(lambda v: CLASS.get(int(v), 'g'))(mm.m)
+    # cells we may repaint: corners only grass / shade / forest / water
+    ok = np.isin(corner, ['g', 's', 'f', 'w'])
+    cell = ok[:-1, :-1] & ok[1:, :-1] & ok[:-1, 1:] & ok[1:, 1:]
+    zone = np.repeat(np.repeat(cell, T, 0), T, 1)
+    fill = lambda k, key: np.tile(sets[k][key].a, (mm.h, mm.w))
+    light = fill('g', ('u', 'u', 'u', 'u'))
+    out = light.copy()
+    shade = _field(mm, mm.m == WORN, 41) > 0.5
+    out[shade] = fill('s', ('l', 'l', 'l', 'l'))[shade]
+    forest = _field(mm, corner == 'f', 53, amp=0.6, scale=11.0) > 0.5
+    yy, xx = np.mgrid[0:H:2, 0:W:2]
+    patch = np.vectorize(lambda x, y: value_noise(x, y, 70.0, 61) + (value_noise(x, y, 23.0, 67) - .5) * .4)(xx, yy)
+    patch = np.repeat(np.repeat(patch, 2, 0), 2, 1)[:H, :W] > 0.6
+    out[forest] = G[0]
+    out[forest & patch] = FO[0]
+    wf = _field(mm, corner == 'w', 71, amp=0.35, scale=8.0)
+    water = wf > 0.5
+    deep = (_field(mm, mm.m == WATER, 73, amp=0.5, scale=13.0) > 0.62) & water
+    shallow = water & _grow(~water, 3)
+    out[water] = WR[2]; out[deep] = WR[1]; out[shallow] = WR[3]
+    bank = ~water & _grow(water, 1)
+    out[bank] = G[0]
+    # only inside the repaintable zone, and never over what the Wang pass drew for paths and banks of mud
+    c.a[zone] = out[zone]
+    # path, mud and sand cells keep their Wang shapes, but the grass around them comes from the same composition,
+    # so a path through the woods has forest floor at its sides instead of a stepped verge of meadow grass
+    verge = ~zone & np.isin(c.a, G) & ~water
+    c.a[verge] = out[verge]
+    # Wang cells that hold water next to a repainted zone keep their tile; the seam is the same water tone

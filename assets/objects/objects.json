@@ -1382,17 +1382,24 @@
   "trunk_top": null
  },
  "roots_0": {
-  "w": 48,
-  "h": 18,
+  "w": 42,
+  "h": 24,
   "origin": [
-   24,
-   4
+   21,
+   23
   ],
-  "shadow": null,
+  "shadow": [
+   18,
+   3,
+   2,
+   0
+  ],
   "tags": [
-   "ground"
+   "prop",
+   "ysort",
+   "solid"
   ],
-  "solid": false,
+  "solid": true,
   "trunk_top": null
  },
  "leafpile_0": {
@@ -1431,23 +1438,24 @@
   "trunk_top": null
  },
  "roots_1": {
-  "w": 30,
-  "h": 26,
+  "w": 42,
+  "h": 23,
   "origin": [
-   15,
-   23
+   21,
+   22
   ],
   "shadow": [
-   10,
-   2.5,
-   1,
+   18,
+   3,
+   2,
    0
   ],
   "tags": [
    "prop",
-   "ysort"
+   "ysort",
+   "solid"
   ],
-  "solid": false,
+  "solid": true,
   "trunk_top": null
  },
  "leafpile_1": {
@@ -4581,6 +4589,512 @@
    "ground"
   ],
   "solid": false,
+  "trunk_top": null
+ },
+ "beech_0": {
+  "w": 48,
+  "h": 75,
+  "origin": [
+   24,
+   74
+  ],
+  "shadow": [
+   18,
+   4,
+   6,
+   -1
+  ],
+  "tags": [
+   "tree",
+   "ysort"
+  ],
+  "solid": true,
+  "trunk_top": 74
+ },
+ "beech_1": {
+  "w": 51,
+  "h": 79,
+  "origin": [
+   27,
+   78
+  ],
+  "shadow": [
+   19,
+   4,
+   6,
+   -1
+  ],
+  "tags": [
+   "tree",
+   "ysort"
+  ],
+  "solid": true,
+  "trunk_top": 78
+ },
+ "beech_2": {
+  "w": 48,
+  "h": 75,
+  "origin": [
+   23,
+   74
+  ],
+  "shadow": [
+   18,
+   4,
+   6,
+   -1
+  ],
+  "tags": [
+   "tree",
+   "ysort"
+  ],
+  "solid": true,
+  "trunk_top": 74
+ },
+ "birch2_0": {
+  "w": 33,
+  "h": 65,
+  "origin": [
+   15,
+   64
+  ],
+  "shadow": [
+   12,
+   4,
+   6,
+   -1
+  ],
+  "tags": [
+   "tree",
+   "ysort"
+  ],
+  "solid": true,
+  "trunk_top": 39
+ },
+ "birch2_1": {
+  "w": 36,
+  "h": 65,
+  "origin": [
+   18,
+   64
+  ],
+  "shadow": [
+   13,
+   4,
+   6,
+   -1
+  ],
+  "tags": [
+   "tree",
+   "ysort"
+  ],
+  "solid": true,
+  "trunk_top": 60
+ },
+ "birch2_2": {
+  "w": 36,
+  "h": 65,
+  "origin": [
+   18,
+   64
+  ],
+  "shadow": [
+   13,
+   4,
+   6,
+   -1
+  ],
+  "tags": [
+   "tree",
+   "ysort"
+  ],
+  "solid": true,
+  "trunk_top": 61
+ },
+ "birch2_3": {
+  "w": 36,
+  "h": 66,
+  "origin": [
+   21,
+   65
+  ],
+  "shadow": [
+   13,
+   4,
+   6,
+   -1
+  ],
+  "tags": [
+   "tree",
+   "ysort"
+  ],
+  "solid": true,
+  "trunk_top": 65
+ },
+ "ancient_oak": {
+  "w": 88,
+  "h": 84,
+  "origin": [
+   52,
+   83
+  ],
+  "shadow": [
+   33,
+   4,
+   6,
+   -1
+  ],
+  "tags": [
+   "tree",
+   "ysort"
+  ],
+  "solid": true,
+  "trunk_top": 78
+ },
+ "roots_2": {
+  "w": 42,
+  "h": 24,
+  "origin": [
+   21,
+   23
+  ],
+  "shadow": [
+   18,
+   3,
+   2,
+   0
+  ],
+  "tags": [
+   "prop",
+   "ysort",
+   "solid"
+  ],
+  "solid": true,
+  "trunk_top": null
+ },
+ "stump_moss_0": {
+  "w": 34,
+  "h": 28,
+  "origin": [
+   17,
+   27
+  ],
+  "shadow": [
+   14,
+   3,
+   2,
+   0
+  ],
+  "tags": [
+   "prop",
+   "ysort",
+   "solid"
+  ],
+  "solid": true,
+  "trunk_top": null
+ },
+ "stump_moss_1": {
+  "w": 34,
+  "h": 28,
+  "origin": [
+   17,
+   27
+  ],
+  "shadow": [
+   14,
+   3,
+   2,
+   0
+  ],
+  "tags": [
+   "prop",
+   "ysort",
+   "solid"
+  ],
+  "solid": true,
+  "trunk_top": null
+ },
+ "stump_moss_2": {
+  "w": 34,
+  "h": 28,
+  "origin": [
+   17,
+   27
+  ],
+  "shadow": [
+   14,
+   3,
+   2,
+   0
+  ],
+  "tags": [
+   "prop",
+   "ysort",
+   "solid"
+  ],
+  "solid": true,
+  "trunk_top": null
+ },
+ "fallen_branch_0": {
+  "w": 41,
+  "h": 18,
+  "origin": [
+   20,
+   16
+  ],
+  "shadow": null,
+  "tags": [
+   "ground"
+  ],
+  "solid": false,
+  "trunk_top": null
+ },
+ "fallen_branch_1": {
+  "w": 40,
+  "h": 18,
+  "origin": [
+   20,
+   16
+  ],
+  "shadow": null,
+  "tags": [
+   "ground"
+  ],
+  "solid": false,
+  "trunk_top": null
+ },
+ "gd_leafbed_0": {
+  "w": 35,
+  "h": 14,
+  "origin": [
+   17,
+   12
+  ],
+  "shadow": null,
+  "tags": [
+   "ground"
+  ],
+  "solid": false,
+  "trunk_top": null
+ },
+ "gd_leafbed_1": {
+  "w": 35,
+  "h": 15,
+  "origin": [
+   17,
+   13
+  ],
+  "shadow": null,
+  "tags": [
+   "ground"
+  ],
+  "solid": false,
+  "trunk_top": null
+ },
+ "sorrel_0": {
+  "w": 18,
+  "h": 14,
+  "origin": [
+   9,
+   13
+  ],
+  "shadow": null,
+  "tags": [
+   "plant",
+   "ysort",
+   "flower"
+  ],
+  "solid": false,
+  "trunk_top": null
+ },
+ "sorrel_1": {
+  "w": 21,
+  "h": 13,
+  "origin": [
+   10,
+   12
+  ],
+  "shadow": null,
+  "tags": [
+   "plant",
+   "ysort",
+   "flower"
+  ],
+  "solid": false,
+  "trunk_top": null
+ },
+ "rocks_shallow_0": {
+  "w": 32,
+  "h": 18,
+  "origin": [
+   16,
+   17
+  ],
+  "shadow": [
+   14,
+   2,
+   2,
+   0
+  ],
+  "tags": [
+   "rock",
+   "ysort",
+   "solid"
+  ],
+  "solid": true,
+  "trunk_top": null
+ },
+ "rocks_shallow_1": {
+  "w": 31,
+  "h": 19,
+  "origin": [
+   15,
+   18
+  ],
+  "shadow": [
+   13,
+   2,
+   2,
+   0
+  ],
+  "tags": [
+   "rock",
+   "ysort",
+   "solid"
+  ],
+  "solid": true,
+  "trunk_top": null
+ },
+ "rocks_shallow_2": {
+  "w": 31,
+  "h": 18,
+  "origin": [
+   15,
+   17
+  ],
+  "shadow": [
+   13,
+   2,
+   2,
+   0
+  ],
+  "tags": [
+   "rock",
+   "ysort",
+   "solid"
+  ],
+  "solid": true,
+  "trunk_top": null
+ },
+ "driftwood_0": {
+  "w": 44,
+  "h": 18,
+  "origin": [
+   22,
+   17
+  ],
+  "shadow": [
+   19,
+   3,
+   2,
+   0
+  ],
+  "tags": [
+   "prop",
+   "ysort",
+   "solid"
+  ],
+  "solid": true,
+  "trunk_top": null
+ },
+ "driftwood_1": {
+  "w": 44,
+  "h": 17,
+  "origin": [
+   22,
+   16
+  ],
+  "shadow": [
+   19,
+   3,
+   2,
+   0
+  ],
+  "tags": [
+   "prop",
+   "ysort",
+   "solid"
+  ],
+  "solid": true,
+  "trunk_top": null
+ },
+ "iris_0": {
+  "w": 23,
+  "h": 29,
+  "origin": [
+   11,
+   28
+  ],
+  "shadow": null,
+  "tags": [
+   "plant",
+   "ysort",
+   "mushroom"
+  ],
+  "solid": false,
+  "trunk_top": null
+ },
+ "iris_1": {
+  "w": 22,
+  "h": 25,
+  "origin": [
+   11,
+   24
+  ],
+  "shadow": null,
+  "tags": [
+   "plant",
+   "ysort",
+   "mushroom"
+  ],
+  "solid": false,
+  "trunk_top": null
+ },
+ "iris_2": {
+  "w": 23,
+  "h": 29,
+  "origin": [
+   11,
+   28
+  ],
+  "shadow": null,
+  "tags": [
+   "plant",
+   "ysort",
+   "mushroom"
+  ],
+  "solid": false,
+  "trunk_top": null
+ },
+ "lake_stone": {
+  "w": 28,
+  "h": 31,
+  "origin": [
+   14,
+   30
+  ],
+  "shadow": [
+   12,
+   3,
+   2,
+   0
+  ],
+  "tags": [
+   "rock",
+   "ysort",
+   "solid"
+  ],
+  "solid": true,
   "trunk_top": null
  },
  "forage_basket": {

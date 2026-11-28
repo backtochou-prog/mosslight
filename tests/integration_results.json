@@ -122,7 +122,7 @@
   {
    "name": "the rain ambience follows the weather",
    "ok": true,
-   "detail": "rain layer 0.3096"
+   "detail": "rain layer 0.3055"
   },
   {
    "name": "a festival day keeps its evening clear, and the morning forecast says so",
@@ -197,12 +197,12 @@
   {
    "name": "25 s of fast-forwarded play (rain, day into night): steady frame time, bounded particles, no runaway memory",
    "ok": true,
-   "detail": "1370 frames, 18.3 ms/frame, heap +0.0 MB, particles fire 11 ripples 2 rain 191, 7 tap targets"
+   "detail": "1142 frames, 21.9 ms/frame, heap +0.0 MB, particles fire 3 ripples 6 rain 182, 7 tap targets"
   },
   {
    "name": "night with 12 creatures renders under the frame budget",
    "ok": true,
-   "detail": "16.2 ms/frame"
+   "detail": "23.4 ms/frame"
   },
   {
    "name": "the site root opens the game: no lab controls, a title page, the canvas fills the window",

@@ -861,5 +861,224 @@
   "mode": "v3",
   "reference": "src/hero_south/cand_32.png",
   "response": "id: eac84316-f0c4-4dea-b6a4-5086b838c049\nname: MOSSlight protagonist\nmode: v3 reference (1 generations, 4 directions)\nbody: humanoid\nsize: 32x40px\nview: low top-down\nstyle: from reference image (outline/detail hints ignored)\nstatus: processing (~3-5 min)\n\nhint: get_character(character_id=\"eac84316-f0c4-4dea-b6a4-5086b838c049\")"
+ },
+ "beech": {
+  "tool": "create_image_pro",
+  "description": "a tall beech tree: a smooth silver-grey trunk rising straight, a high domed crown of a few large layered leaf masses, darker underside, simple clean shading. cozy top-down farming-game pixel art in the spirit of a handcrafted 16-bit valley, three-quarter top-down view, light from the upper left, soft dark selective outline, clean readable clusters, no ground, no cast shadow",
+  "size": [
+   48,
+   80
+  ],
+  "seed": 11,
+  "palette_families": [
+   "oak",
+   "wood_grey",
+   "moss"
+  ],
+  "style_anchor": "src/oak/cand_06.png",
+  "job_id": "47e59cfd-839b-445f-8824-b994125d5e22",
+  "candidates": 16,
+  "cost": "10 generations"
+ },
+ "birch2": {
+  "tool": "create_image_pro",
+  "description": "a slender silver birch tree: a white trunk with black bark marks, a light airy crown of small leaf clumps, simple clean shading. cozy top-down farming-game pixel art in the spirit of a handcrafted 16-bit valley, three-quarter top-down view, light from the upper left, soft dark selective outline, clean readable clusters, no ground, no cast shadow",
+  "size": [
+   32,
+   72
+  ],
+  "seed": 11,
+  "palette_families": [
+   "birch",
+   "bark_birch",
+   "grass"
+  ],
+  "style_anchor": "src/oak/cand_06.png",
+  "job_id": "c217db42-095d-4a86-a860-c27d1375c7eb",
+  "candidates": 16,
+  "cost": "10 generations"
+ },
+ "roots": {
+  "tool": "create_image_pro",
+  "description": "gnarled tree roots arching out of the forest floor, mossy on top, seen from slightly above. cozy top-down farming-game pixel art in the spirit of a handcrafted 16-bit valley, three-quarter top-down view, light from the upper left, soft dark selective outline, clean readable clusters, no ground, no cast shadow",
+  "size": [
+   40,
+   24
+  ],
+  "seed": 11,
+  "palette_families": [
+   "wood",
+   "moss",
+   "earth"
+  ],
+  "style_anchor": "src/oak/cand_06.png",
+  "job_id": "25cb04fa-d32c-4e41-8fdc-51da0c28aab6",
+  "candidates": 64,
+  "cost": "10 generations"
+ },
+ "stump_moss": {
+  "tool": "create_image_pro",
+  "description": "an old broken tree stump covered in moss with two orange bracket fungi on its side. cozy top-down farming-game pixel art in the spirit of a handcrafted 16-bit valley, three-quarter top-down view, light from the upper left, soft dark selective outline, clean readable clusters, no ground, no cast shadow",
+  "size": [
+   32,
+   28
+  ],
+  "seed": 11,
+  "palette_families": [
+   "wood",
+   "moss",
+   "shroom",
+   "shroom_stem"
+  ],
+  "style_anchor": "src/oak/cand_06.png",
+  "job_id": "d9149521-d47b-435e-93dc-e5efafb4b530",
+  "candidates": 64,
+  "cost": "10 generations"
+ },
+ "branch": {
+  "tool": "create_image_pro",
+  "description": "a fallen forked branch lying on the ground with a few dry leaves still attached. cozy top-down farming-game pixel art in the spirit of a handcrafted 16-bit valley, three-quarter top-down view, light from the upper left, soft dark selective outline, clean readable clusters, no ground, no cast shadow",
+  "size": [
+   40,
+   16
+  ],
+  "seed": 11,
+  "palette_families": [
+   "wood",
+   "moss",
+   "leaf_litter"
+  ],
+  "style_anchor": "src/oak/cand_06.png",
+  "job_id": "0e68fed5-3417-408e-ba08-51dab2ca6f8e",
+  "candidates": 64,
+  "cost": "10 generations"
+ },
+ "gd_leafbed": {
+  "tool": "create_image_pro",
+  "description": "a soft flat drift of fallen brown and amber leaves on the forest floor seen from above, few tones, no noise. cozy top-down farming-game pixel art in the spirit of a handcrafted 16-bit valley, three-quarter top-down view, light from the upper left, soft dark selective outline, clean readable clusters, no ground, no cast shadow",
+  "size": [
+   32,
+   16
+  ],
+  "seed": 11,
+  "palette_families": [
+   "leaf_litter",
+   "forest",
+   "wood"
+  ],
+  "style_anchor": "src/oak/cand_06.png",
+  "job_id": "7aebcf7e-ce7f-494b-949a-a16861c6e2a1",
+  "candidates": 64,
+  "cost": "10 generations"
+ },
+ "sorrel": {
+  "tool": "create_image_pro",
+  "description": "a tiny low clump of wood sorrel: clover-like leaves and two small white flowers. cozy top-down farming-game pixel art in the spirit of a handcrafted 16-bit valley, three-quarter top-down view, light from the upper left, soft dark selective outline, clean readable clusters, no ground, no cast shadow",
+  "size": [
+   20,
+   16
+  ],
+  "seed": 11,
+  "palette_families": [
+   "fern",
+   "flower_w",
+   "grass"
+  ],
+  "style_anchor": "src/oak/cand_06.png",
+  "job_id": "82c82244-44fd-4ff9-85ee-6b8ca6dcb942",
+  "candidates": 64,
+  "cost": "10 generations"
+ },
+ "ancient_oak": {
+  "tool": "create_image_pro",
+  "description": "an ancient enormous oak tree, a landmark: a massive gnarled trunk with a hollow opening at its base, huge roots spreading over the ground, moss, a vast broad crown. cozy top-down farming-game pixel art in the spirit of a handcrafted 16-bit valley, three-quarter top-down view, light from the upper left, soft dark selective outline, clean readable clusters, no ground, no cast shadow",
+  "size": [
+   96,
+   104
+  ],
+  "seed": 7,
+  "palette_families": [
+   "oak",
+   "wood",
+   "moss",
+   "shroom"
+  ],
+  "style_anchor": "src/oak/cand_06.png",
+  "job_id": "787f69ff-1219-4a0c-8fb6-5e09c8a8b54a",
+  "candidates": 4,
+  "cost": "10 generations"
+ },
+ "rocks_shallow": {
+  "tool": "create_image_pro",
+  "description": "two smooth grey stones half sunk in shallow water, small light ripples around them, moss on top, seen from above. cozy top-down farming-game pixel art in the spirit of a handcrafted 16-bit valley, three-quarter top-down view, light from the upper left, soft dark selective outline, clean readable clusters, no ground, no cast shadow",
+  "size": [
+   32,
+   20
+  ],
+  "seed": 11,
+  "palette_families": [
+   "stone",
+   "moss",
+   "water"
+  ],
+  "style_anchor": "src/oak/cand_06.png",
+  "job_id": "d89a4ca0-8f3a-4894-aa4e-1acb0caae88a",
+  "candidates": 64,
+  "cost": "10 generations"
+ },
+ "driftwood": {
+  "tool": "create_image_pro",
+  "description": "a bleached silver-grey piece of driftwood lying on a lake shore, smooth and twisted. cozy top-down farming-game pixel art in the spirit of a handcrafted 16-bit valley, three-quarter top-down view, light from the upper left, soft dark selective outline, clean readable clusters, no ground, no cast shadow",
+  "size": [
+   40,
+   16
+  ],
+  "seed": 11,
+  "palette_families": [
+   "wood_grey",
+   "moss"
+  ],
+  "style_anchor": "src/oak/cand_06.png",
+  "job_id": "ac3cc738-f52a-4801-aeea-72db9b4f1ef0",
+  "candidates": 64,
+  "cost": "10 generations"
+ },
+ "iris": {
+  "tool": "create_image_pro",
+  "description": "a clump of wild water iris: tall sword-like leaves and two blue and yellow flowers. cozy top-down farming-game pixel art in the spirit of a handcrafted 16-bit valley, three-quarter top-down view, light from the upper left, soft dark selective outline, clean readable clusters, no ground, no cast shadow",
+  "size": [
+   20,
+   28
+  ],
+  "seed": 11,
+  "palette_families": [
+   "flower_b",
+   "flower_y",
+   "reed",
+   "grass"
+  ],
+  "style_anchor": "src/oak/cand_06.png",
+  "job_id": "1e124b92-a0a9-47b5-92bc-28fa115ec521",
+  "candidates": 64,
+  "cost": "10 generations"
+ },
+ "lake_stone": {
+  "tool": "create_image_pro",
+  "description": "an old mossy standing stone carved with a faint spiral, standing in shallow water at a lake edge, small ripples at its foot, a landmark. cozy top-down farming-game pixel art in the spirit of a handcrafted 16-bit valley, three-quarter top-down view, light from the upper left, soft dark selective outline, clean readable clusters, no ground, no cast shadow",
+  "size": [
+   32,
+   48
+  ],
+  "seed": 7,
+  "palette_families": [
+   "stone",
+   "moss",
+   "ruin",
+   "water"
+  ],
+  "style_anchor": "src/oak/cand_06.png",
+  "job_id": "6ae17cde-9cee-466e-8213-6527d3c9309c",
+  "candidates": 36,
+  "cost": "10 generations"
  }
 }

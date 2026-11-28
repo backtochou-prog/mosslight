@@ -56,6 +56,19 @@ ASSETS = {
     # second pass at true scale: the 32 px mushrooms and flowers read as big as a bush beside the camper
     'mushrooms_s': dict(w=20, h=20, fams=('shroom', 'shroom_stem', 'wood', 'moss'), d="a tiny cluster of two or three small forest mushrooms with brown and red caps and pale stems on a little moss"),
     'flowers_s': dict(w=20, h=20, fams=('flower_w', 'flower_y', 'flower_b', 'flower_p', 'grass'), d="a tiny clump of wildflowers on a small tuft of leaves, a few small blossoms"),
+    # PROMPT 20 - biomes. Woodland: its own species and forest floor; lakeside: banks and shallows; one landmark each
+    'beech': dict(w=48, h=80, fams=('oak', 'wood_grey', 'moss'), d="a tall beech tree: a smooth silver-grey trunk rising straight, a high domed crown of a few large layered leaf masses, darker underside, simple clean shading"),
+    'birch2': dict(w=32, h=72, fams=('birch', 'bark_birch', 'grass'), d="a slender silver birch tree: a white trunk with black bark marks, a light airy crown of small leaf clumps, simple clean shading"),
+    'roots': dict(w=40, h=24, fams=('wood', 'moss', 'earth'), d="gnarled tree roots arching out of the forest floor, mossy on top, seen from slightly above"),
+    'stump_moss': dict(w=32, h=28, fams=('wood', 'moss', 'shroom', 'shroom_stem'), d="an old broken tree stump covered in moss with two orange bracket fungi on its side"),
+    'branch': dict(w=40, h=16, fams=('wood', 'moss', 'leaf_litter'), d="a fallen forked branch lying on the ground with a few dry leaves still attached"),
+    'gd_leafbed': dict(w=32, h=16, fams=('leaf_litter', 'forest', 'wood'), d="a soft flat drift of fallen brown and amber leaves on the forest floor seen from above, few tones, no noise"),
+    'sorrel': dict(w=20, h=16, fams=('fern', 'flower_w', 'grass'), d="a tiny low clump of wood sorrel: clover-like leaves and two small white flowers"),
+    'ancient_oak': dict(w=96, h=104, fams=('oak', 'wood', 'moss', 'shroom'), seed=7, d="an ancient enormous oak tree, a landmark: a massive gnarled trunk with a hollow opening at its base, huge roots spreading over the ground, moss, a vast broad crown"),
+    'rocks_shallow': dict(w=32, h=20, fams=('stone', 'moss', 'water'), d="two smooth grey stones half sunk in shallow water, small light ripples around them, moss on top, seen from above"),
+    'driftwood': dict(w=40, h=16, fams=('wood_grey', 'moss'), d="a bleached silver-grey piece of driftwood lying on a lake shore, smooth and twisted"),
+    'iris': dict(w=20, h=28, fams=('flower_b', 'flower_y', 'reed', 'grass'), d="a clump of wild water iris: tall sword-like leaves and two blue and yellow flowers"),
+    'lake_stone': dict(w=32, h=48, fams=('stone', 'moss', 'ruin', 'water'), seed=7, d="an old mossy standing stone carved with a faint spiral, standing in shallow water at a lake edge, small ripples at its foot, a landmark"),
 }
 
 

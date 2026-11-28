@@ -3,27 +3,27 @@
   {
    "name": "moves E",
    "ok": true,
-   "detail": "93.4 px"
+   "detail": "94.5 px"
   },
   {
    "name": "moves W",
    "ok": true,
-   "detail": "92.6 px"
+   "detail": "94.1 px"
   },
   {
    "name": "moves N",
    "ok": true,
-   "detail": "93.4 px"
+   "detail": "94.7 px"
   },
   {
    "name": "moves S",
    "ok": true,
-   "detail": "94.1 px"
+   "detail": "94.7 px"
   },
   {
    "name": "moves NE",
    "ok": true,
-   "detail": "93.7 px"
+   "detail": "94.5 px"
   },
   {
    "name": "moves NW",
@@ -38,12 +38,12 @@
   {
    "name": "moves SW",
    "ok": true,
-   "detail": "93.7 px"
+   "detail": "94.5 px"
   },
   {
    "name": "diagonal speed == cardinal speed",
    "ok": true,
-   "detail": "cardinal 93.4 px, diagonal 94.2 px over 1.5 s"
+   "detail": "cardinal 94.5 px, diagonal 94.6 px over 1.5 s"
   },
   {
    "name": "stops without sliding",
@@ -58,7 +58,7 @@
   {
    "name": "blocked by pond",
    "ok": true,
-   "detail": "stopped at x=552.4 walking east into the pond (bank near 548)"
+   "detail": "stopped at x=548.4 walking east into the pond (bank near 548)"
   },
   {
    "name": "blocked by tent",
@@ -98,7 +98,7 @@
   {
    "name": "behind oak trunk: partially hidden",
    "ok": true,
-   "detail": "36% of player visible"
+   "detail": "38% of player visible"
   },
   {
    "name": "in front of oak trunk: fully visible",
@@ -177,7 +177,7 @@
   {
    "name": "frame cost (software Chromium, 640x360 at 3x)",
    "ok": true,
-   "detail": "16.3 ms/frame"
+   "detail": "23.9 ms/frame"
   },
   {
    "name": "no page errors",

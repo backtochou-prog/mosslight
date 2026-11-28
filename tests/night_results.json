@@ -13,12 +13,12 @@
   {
    "name": "night ramps: early budget smaller than deep; creatures appear gradually",
    "ok": true,
-   "detail": "1,1,3,3,wanderer/burrower"
+   "detail": "1,1,3,3,wanderer/stalker/luminous"
   },
   {
    "name": "dawn: creatures retreat gradually, not instantly",
    "ok": true,
-   "detail": "2,2.0,0"
+   "detail": "3,3.1,0"
   },
   {
    "name": "lantern extends how far you are seen",
@@ -47,7 +47,7 @@
   {
    "name": "Stalker will not enter campfire light to reach a player beside it",
    "ok": true,
-   "detail": "light,51"
+   "detail": "light,43"
   },
   {
    "name": "Stalker cycles stalk, pounce, attack, retreat",
@@ -62,7 +62,7 @@
   {
    "name": "Howler swells, calls, flees; the call pulls others in",
    "ok": true,
-   "detail": "wander,swell,flee,1,pursue"
+   "detail": "swell,flee,1,pursue"
   },
   {
    "name": "Wanderer cannot walk through walls or hurt a sealed player",
@@ -77,7 +77,7 @@
   {
    "name": "spiked barrier hurts creatures and wears down",
    "ok": true,
-   "detail": "true,18,12,116"
+   "detail": "true,18,6,112"
   },
   {
    "name": "melee: hit, damage from the tool, wear, kill, drops",
@@ -166,12 +166,12 @@
   {
    "name": "AI cost with 12 creatures",
    "ok": true,
-   "detail": "0.02 ms/tick"
+   "detail": "0.03 ms/tick"
   },
   {
    "name": "frame time with creatures (software Chromium)",
    "ok": true,
-   "detail": "54.2 ms"
+   "detail": "26.6 ms"
   },
   {
    "name": "real keys: L lantern, F strike, K guide, Shift sneak",

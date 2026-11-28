@@ -97,6 +97,19 @@ PICKS = {
     'gd_specks_0': ('gd_specks', 5, 'detail'), 'gd_specks_1': ('gd_specks', 14, 'detail'), 'gd_specks_2': ('gd_specks', 23, 'detail'),
     'gd_pebbles_0': ('gd_pebbles', 5, 'detail'), 'gd_pebbles_1': ('gd_pebbles', 18, 'detail'), 'gd_pebbles_2': ('gd_pebbles', 12, 'detail'),
     'gd_litter_0': ('gd_litter', 8, 'detail'), 'gd_litter_1': ('gd_litter', 19, 'detail'),
+    # PROMPT 20 - woodland and lakeside identities
+    'beech_0': ('beech', 1, 'tree'), 'beech_1': ('beech', 6, 'tree'), 'beech_2': ('beech', 3, 'tree'),
+    'birch2_0': ('birch2', 0, 'tree'), 'birch2_1': ('birch2', 3, 'tree'), 'birch2_2': ('birch2', 11, 'tree'), 'birch2_3': ('birch2', 13, 'tree'),
+    'ancient_oak': ('ancient_oak', 1, 'tree'),
+    'roots_0': ('roots', 3, 'log'), 'roots_1': ('roots', 0, 'log'), 'roots_2': ('roots', 24, 'log'),
+    'stump_moss_0': ('stump_moss', 0, 'prop'), 'stump_moss_1': ('stump_moss', 21, 'prop'), 'stump_moss_2': ('stump_moss', 25, 'prop'),
+    'fallen_branch_0': ('branch', 6, 'detail'), 'fallen_branch_1': ('branch', 22, 'detail'),
+    'gd_leafbed_0': ('gd_leafbed', 18, 'detail'), 'gd_leafbed_1': ('gd_leafbed', 5, 'detail'),
+    'sorrel_0': ('sorrel', 2, 'flower'), 'sorrel_1': ('sorrel', 8, 'flower'),
+    'rocks_shallow_0': ('rocks_shallow', 2, 'rock'), 'rocks_shallow_1': ('rocks_shallow', 18, 'rock'), 'rocks_shallow_2': ('rocks_shallow', 13, 'rock'),
+    'driftwood_0': ('driftwood', 11, 'log'), 'driftwood_1': ('driftwood', 12, 'log'),
+    'iris_0': ('iris', 3, 'plant'), 'iris_1': ('iris', 7, 'plant'), 'iris_2': ('iris', 14, 'plant'),
+    'lake_stone': ('lake_stone', 18, 'rock'),
     'tuft_0': ('tuft', 3, 'plant'), 'tuft_1': ('tuft', 11, 'plant'), 'tuft_2': ('tuft', 23, 'plant'),
 }
 
@@ -106,7 +119,7 @@ def sprite_for(name, asset, k, kind, prev=None):
     fams = _families(asset)
     c, err = to_palette(load(asset, k), fams)
     c = despeckle(c)                                                      # lone specks out: the user found the art too noisy
-    base = {'tree': ['wood'], 'log': None, 'rock': None}.get(kind)
+    base = {'tree': ['wood', 'wood_grey', 'bark_birch'], 'log': None, 'rock': None}.get(kind)
     ox, oy = _origin(c, base)
     w = c.w
     if kind not in ('tree', 'lantern'): ox = w // 2                    # props and plants stand on their middle
