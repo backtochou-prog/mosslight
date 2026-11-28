@@ -88,7 +88,7 @@
   {
    "name": "each festival changes the place: thousands of pixels, its own lights and its own particles",
    "ok": true,
-   "detail": "{\"fest_awakening\":[7610,16,\"petals\"],\"fest_fireflies\":[1804,12,\"fireflies\"],\"fest_forgotten\":[4728,8,\"leaves\"],\"fest_silent_tide\":[1230,11,\"snowglow\"]}"
+   "detail": "{\"fest_awakening\":[7743,16,\"petals\"],\"fest_fireflies\":[1798,12,\"fireflies\"],\"fest_forgotten\":[4623,8,\"leaves\"],\"fest_silent_tide\":[1230,11,\"snowglow\"]}"
   },
   {
    "name": "festival collectibles: picked once, recorded in the journal, attendance noted",

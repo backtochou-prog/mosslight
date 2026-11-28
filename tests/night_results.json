@@ -13,12 +13,12 @@
   {
    "name": "night ramps: early budget smaller than deep; creatures appear gradually",
    "ok": true,
-   "detail": "1,1,3,3,wanderer/stalker/luminous"
+   "detail": "1,1,3,3,wanderer"
   },
   {
    "name": "dawn: creatures retreat gradually, not instantly",
    "ok": true,
-   "detail": "3,3.1,0"
+   "detail": "3,2.9,0"
   },
   {
    "name": "lantern extends how far you are seen",
@@ -47,7 +47,7 @@
   {
    "name": "Stalker will not enter campfire light to reach a player beside it",
    "ok": true,
-   "detail": "light,43"
+   "detail": "light,52"
   },
   {
    "name": "Stalker cycles stalk, pounce, attack, retreat",
@@ -62,12 +62,12 @@
   {
    "name": "Howler swells, calls, flees; the call pulls others in",
    "ok": true,
-   "detail": "swell,flee,1,pursue"
+   "detail": "wander,swell,flee,1,pursue"
   },
   {
    "name": "Wanderer cannot walk through walls or hurt a sealed player",
    "ok": true,
-   "detail": "174,100,14"
+   "detail": "230,100,14"
   },
   {
    "name": "Brute breaks an actual wall by durability, not by walking through",
@@ -82,7 +82,7 @@
   {
    "name": "melee: hit, damage from the tool, wear, kill, drops",
    "ok": true,
-   "detail": "1,14,true,true,1"
+   "detail": "1,14,true,true,2"
   },
   {
    "name": "drops are collected into the pack and recorded",
@@ -171,7 +171,7 @@
   {
    "name": "frame time with creatures (software Chromium)",
    "ok": true,
-   "detail": "26.6 ms"
+   "detail": "33.8 ms"
   },
   {
    "name": "real keys: L lantern, F strike, K guide, Shift sneak",

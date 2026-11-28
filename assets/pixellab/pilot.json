@@ -1080,5 +1080,456 @@
   "job_id": "6ae17cde-9cee-466e-8213-6527d3c9309c",
   "candidates": 36,
   "cost": "10 generations"
+ },
+ "beech_copper": {
+  "tool": "create_image_pro",
+  "description": "a copper beech tree: a smooth silver-grey trunk and a tall oval crown of deep copper-red and burgundy leaves in a few large masses, simple clean shading. cozy top-down farming-game pixel art in the spirit of a handcrafted 16-bit valley, three-quarter top-down view, light from the upper left, soft dark selective outline, clean readable clusters, no ground, no cast shadow",
+  "size": [
+   44,
+   80
+  ],
+  "seed": 13,
+  "palette_families": [
+   "leaf_litter",
+   "berry",
+   "wood_grey"
+  ],
+  "style_anchor": "src/oak/cand_06.png",
+  "job_id": "835e1ae3-7758-4025-ab98-3373feef62ce",
+  "candidates": 16,
+  "cost": "10 generations"
+ },
+ "bog_cotton": {
+  "tool": "create_image_pro",
+  "description": "a tiny clump of bog cotton: thin stems topped with small white fluffy tufts. cozy top-down farming-game pixel art in the spirit of a handcrafted 16-bit valley, three-quarter top-down view, light from the upper left, soft dark selective outline, clean readable clusters, no ground, no cast shadow",
+  "size": [
+   16,
+   16
+  ],
+  "seed": 11,
+  "palette_families": [
+   "flower_w",
+   "reed",
+   "grass"
+  ],
+  "style_anchor": "src/oak/cand_06.png",
+  "job_id": "6564163f-a22f-4744-90a2-8976c978ba82",
+  "candidates": 64,
+  "cost": "10 generations"
+ },
+ "marsh_lamp": {
+  "tool": "create_image_pro",
+  "description": "a strange marsh plant: a curled stalk with a small softly glowing pale green bulb at its tip, a few broad dark leaves at its base. cozy top-down farming-game pixel art in the spirit of a handcrafted 16-bit valley, three-quarter top-down view, light from the upper left, soft dark selective outline, clean readable clusters, no ground, no cast shadow",
+  "size": [
+   20,
+   28
+  ],
+  "seed": 11,
+  "palette_families": [
+   "glowshroom",
+   "reed",
+   "moss",
+   "forest"
+  ],
+  "style_anchor": "src/oak/cand_06.png",
+  "job_id": "d6cbcd5a-7ae7-43ca-ba6a-8315a1d6e08d",
+  "candidates": 64,
+  "cost": "10 generations"
+ },
+ "boardwalk": {
+  "tool": "create_image_pro",
+  "description": "a short stretch of an old rotting plank boardwalk lying on marsh mud, some planks broken and mossy, seen from above. cozy top-down farming-game pixel art in the spirit of a handcrafted 16-bit valley, three-quarter top-down view, light from the upper left, soft dark selective outline, clean readable clusters, no ground, no cast shadow",
+  "size": [
+   48,
+   20
+  ],
+  "seed": 11,
+  "palette_families": [
+   "wood_grey",
+   "moss",
+   "mud"
+  ],
+  "style_anchor": "src/oak/cand_06.png",
+  "job_id": "f2b865ab-1516-4a4c-801b-350107e07d40",
+  "candidates": 64,
+  "cost": "10 generations"
+ },
+ "stilt_hut": {
+  "tool": "create_image_pro",
+  "description": "an abandoned small marsh hut on wooden stilts with a sagging reed-thatched roof, a broken ladder, moss on the posts, a landmark. cozy top-down farming-game pixel art in the spirit of a handcrafted 16-bit valley, three-quarter top-down view, light from the upper left, soft dark selective outline, clean readable clusters, no ground, no cast shadow",
+  "size": [
+   64,
+   64
+  ],
+  "seed": 7,
+  "palette_families": [
+   "wood_grey",
+   "wood",
+   "moss",
+   "reed",
+   "canvas"
+  ],
+  "style_anchor": "src/oak/cand_06.png",
+  "job_id": "e180276e-00fd-4afa-8444-3d267acc2f37",
+  "candidates": 16,
+  "cost": "10 generations"
+ },
+ "snag": {
+  "tool": "create_image_pro",
+  "description": "a dead silver-grey tree snag in a bog, broken top, a few bare twisted branches, moss at the foot. cozy top-down farming-game pixel art in the spirit of a handcrafted 16-bit valley, three-quarter top-down view, light from the upper left, soft dark selective outline, clean readable clusters, no ground, no cast shadow",
+  "size": [
+   32,
+   56
+  ],
+  "seed": 11,
+  "palette_families": [
+   "wood_grey",
+   "moss"
+  ],
+  "style_anchor": "src/oak/cand_06.png",
+  "job_id": "53095085-09ab-4a66-aecf-9e2f9a2f30b1",
+  "candidates": 25,
+  "cost": "10 generations"
+ },
+ "wind_pine": {
+  "tool": "create_image_pro",
+  "description": "a wind-bent mountain pine leaning to one side, a flat-topped crown of dark needle clumps, twisted trunk. cozy top-down farming-game pixel art in the spirit of a handcrafted 16-bit valley, three-quarter top-down view, light from the upper left, soft dark selective outline, clean readable clusters, no ground, no cast shadow",
+  "size": [
+   44,
+   60
+  ],
+  "seed": 11,
+  "palette_families": [
+   "pine",
+   "wood"
+  ],
+  "style_anchor": "src/oak/cand_06.png",
+  "job_id": "ccc3905c-51af-48f3-ab0b-95e3e322c78c",
+  "candidates": 16,
+  "cost": "10 generations"
+ },
+ "juniper": {
+  "tool": "create_image_pro",
+  "description": "a low round juniper shrub of blue-green needles with a few dark blue berries. cozy top-down farming-game pixel art in the spirit of a handcrafted 16-bit valley, three-quarter top-down view, light from the upper left, soft dark selective outline, clean readable clusters, no ground, no cast shadow",
+  "size": [
+   24,
+   20
+  ],
+  "seed": 11,
+  "palette_families": [
+   "pine",
+   "wood",
+   "flower_b"
+  ],
+  "style_anchor": "src/oak/cand_06.png",
+  "job_id": "b3f1c082-b4f0-4208-aaf2-6e3cf172223c",
+  "candidates": 64,
+  "cost": "10 generations"
+ },
+ "gorse": {
+  "tool": "create_image_pro",
+  "description": "a small gorse bush, spiky dark green with bright yellow flowers. cozy top-down farming-game pixel art in the spirit of a handcrafted 16-bit valley, three-quarter top-down view, light from the upper left, soft dark selective outline, clean readable clusters, no ground, no cast shadow",
+  "size": [
+   28,
+   22
+  ],
+  "seed": 11,
+  "palette_families": [
+   "shrub",
+   "flower_y",
+   "wood"
+  ],
+  "style_anchor": "src/oak/cand_06.png",
+  "job_id": "3e22d71d-8cfa-4021-8320-410af41fff96",
+  "candidates": 64,
+  "cost": "10 generations"
+ },
+ "cairn": {
+  "tool": "create_image_pro",
+  "description": "a stacked stone cairn: flat grey stones balanced in a small tower, lichen on them, a landmark on a hill. cozy top-down farming-game pixel art in the spirit of a handcrafted 16-bit valley, three-quarter top-down view, light from the upper left, soft dark selective outline, clean readable clusters, no ground, no cast shadow",
+  "size": [
+   24,
+   36
+  ],
+  "seed": 11,
+  "palette_families": [
+   "stone",
+   "moss",
+   "pebble"
+  ],
+  "style_anchor": "src/oak/cand_06.png",
+  "job_id": "1aad7299-ddcb-46bc-8b7f-9264f5c950af",
+  "candidates": 64,
+  "cost": "10 generations"
+ },
+ "menhir_ring": {
+  "tool": "create_image_pro",
+  "description": "an old ring of five weathered standing stones, some leaning, with grass and moss around their feet, seen from above at an angle, a forgotten monument. cozy top-down farming-game pixel art in the spirit of a handcrafted 16-bit valley, three-quarter top-down view, light from the upper left, soft dark selective outline, clean readable clusters, no ground, no cast shadow",
+  "size": [
+   64,
+   48
+  ],
+  "seed": 7,
+  "palette_families": [
+   "stone",
+   "moss",
+   "ruin",
+   "grass"
+  ],
+  "style_anchor": "src/oak/cand_06.png",
+  "job_id": "7008684b-adc9-494c-9f6a-78ea53e28dc1",
+  "candidates": 16,
+  "cost": "10 generations"
+ },
+ "cliff": {
+  "tool": "create_image_pro",
+  "description": "a section of a rocky cliff ledge seen from the front: a vertical grey rock face with cracks and strata, grass and moss along its top edge, a few fallen stones at its foot. cozy top-down farming-game pixel art in the spirit of a handcrafted 16-bit valley, three-quarter top-down view, light from the upper left, soft dark selective outline, clean readable clusters, no ground, no cast shadow",
+  "size": [
+   64,
+   40
+  ],
+  "seed": 11,
+  "palette_families": [
+   "stone",
+   "earth",
+   "moss",
+   "grass"
+  ],
+  "style_anchor": "src/oak/cand_06.png",
+  "job_id": "ce2f8095-9a23-4aa7-ad4d-494b3a0565f7",
+  "candidates": 16,
+  "cost": "10 generations"
+ },
+ "crystals": {
+  "tool": "create_image_pro",
+  "description": "a cluster of pale blue and violet crystals growing out of a dark rock, faceted, softly glowing tips. cozy top-down farming-game pixel art in the spirit of a handcrafted 16-bit valley, three-quarter top-down view, light from the upper left, soft dark selective outline, clean readable clusters, no ground, no cast shadow",
+  "size": [
+   24,
+   28
+  ],
+  "seed": 11,
+  "palette_families": [
+   "ice",
+   "flower_p",
+   "stone"
+  ],
+  "style_anchor": "src/oak/cand_06.png",
+  "job_id": "1d82f180-08e3-41df-8bc5-d93dbe2caeb7",
+  "candidates": 64,
+  "cost": "10 generations"
+ },
+ "cave_shrooms": {
+  "tool": "create_image_pro",
+  "description": "a cluster of tall pale cave mushrooms with softly glowing cyan caps growing from a rock. cozy top-down farming-game pixel art in the spirit of a handcrafted 16-bit valley, three-quarter top-down view, light from the upper left, soft dark selective outline, clean readable clusters, no ground, no cast shadow",
+  "size": [
+   28,
+   24
+  ],
+  "seed": 11,
+  "palette_families": [
+   "glowshroom",
+   "shroom_stem",
+   "stone",
+   "moss"
+  ],
+  "style_anchor": "src/oak/cand_06.png",
+  "job_id": "6518d7c1-f701-4d04-8d57-ce88ff98b8d3",
+  "candidates": 64,
+  "cost": "10 generations"
+ },
+ "stalagmite": {
+  "tool": "create_image_pro",
+  "description": "a pair of cave stalagmites, tall pointed rock spires of layered grey and brown stone. cozy top-down farming-game pixel art in the spirit of a handcrafted 16-bit valley, three-quarter top-down view, light from the upper left, soft dark selective outline, clean readable clusters, no ground, no cast shadow",
+  "size": [
+   20,
+   32
+  ],
+  "seed": 11,
+  "palette_families": [
+   "stone",
+   "rubble",
+   "earth"
+  ],
+  "style_anchor": "src/oak/cand_06.png",
+  "job_id": "4e60a8ad-87cf-41a7-8956-517d797b4804",
+  "candidates": 64,
+  "cost": "10 generations"
+ },
+ "cave_pillar": {
+  "tool": "create_image_pro",
+  "description": "a thick natural cave rock pillar, layered grey stone with a darker base, a little moss. cozy top-down farming-game pixel art in the spirit of a handcrafted 16-bit valley, three-quarter top-down view, light from the upper left, soft dark selective outline, clean readable clusters, no ground, no cast shadow",
+  "size": [
+   32,
+   48
+  ],
+  "seed": 11,
+  "palette_families": [
+   "stone",
+   "rubble",
+   "moss"
+  ],
+  "style_anchor": "src/oak/cand_06.png",
+  "job_id": "4b4dd0fe-7f09-4168-ba78-fd18093019e8",
+  "candidates": 36,
+  "cost": "10 generations"
+ },
+ "shrine": {
+  "tool": "create_image_pro",
+  "description": "a forgotten underground shrine: a carved stone arch with a worn spiral symbol and a small glowing crystal set in its keystone, moss and rubble at its foot, a landmark. cozy top-down farming-game pixel art in the spirit of a handcrafted 16-bit valley, three-quarter top-down view, light from the upper left, soft dark selective outline, clean readable clusters, no ground, no cast shadow",
+  "size": [
+   48,
+   48
+  ],
+  "seed": 7,
+  "palette_families": [
+   "ruin",
+   "stone",
+   "moss",
+   "ice",
+   "lantern_glass"
+  ],
+  "style_anchor": "src/oak/cand_06.png",
+  "job_id": "744c4077-6ae7-431c-aa36-4dc8c2e8fd7c",
+  "candidates": 25,
+  "cost": "10 generations"
+ },
+ "cave_mouth": {
+  "tool": "create_image_pro",
+  "description": "the entrance of a cave in a rocky hillside seen from the front: a dark arched opening in grey rock, moss and grass growing over the top, a few stones at its foot. cozy top-down farming-game pixel art in the spirit of a handcrafted 16-bit valley, three-quarter top-down view, light from the upper left, soft dark selective outline, clean readable clusters, no ground, no cast shadow",
+  "size": [
+   72,
+   52
+  ],
+  "seed": 7,
+  "palette_families": [
+   "stone",
+   "moss",
+   "earth",
+   "grass"
+  ],
+  "style_anchor": "src/oak/cand_06.png",
+  "job_id": "00b08195-9cd3-419c-b74c-b47509964ca6",
+  "candidates": 16,
+  "cost": "10 generations"
+ },
+ "ts_heath3": {
+  "tool": "create_topdown_tileset",
+  "args": {
+   "lower_description": "bare grey stone ground with fine cracks and a little grit, mostly flat calm colour with only a few sparse soft texture marks, large quiet areas, no speckles, no noise, low contrast",
+   "upper_description": "short wiry upland heath grass in olive and straw tones, mostly flat calm colour with only a few sparse soft texture marks, large quiet areas, no speckles, no noise, low contrast",
+   "mode": "pro",
+   "tile_size": 16,
+   "transition_size": 0.0,
+   "raggedness": 0.4,
+   "boundary_amplitude": 0.15,
+   "boundary_seed": 3,
+   "view": "high top-down",
+   "shading": "basic shading",
+   "detail": "low detail",
+   "palette_name": "MOSSlight"
+  },
+  "palette_families": [
+   "reed",
+   "worn",
+   "stone",
+   "earth",
+   "pebble"
+  ],
+  "response": "id: f2cdbeb4-bcc5-4a9d-9268-5aa5ade39aab\nterrain: bare grey stone ground with fine cracks and a little grit, mostly flat calm colour with only a few sparse soft texture marks, large quiet areas, no speckles, no noise, low contrast \u2192 short wiry upland heath grass in olive and straw tones, mostly flat calm colour with only a few sparse soft texture marks, large quiet areas, no speckles, no noise, low contrast\ntiles: 16 (generating ~100s)\ncost: 15 generations, charged when it completes\n\nbase_tile_ids:\n  lower (bare grey stone ground with fine cracks and a little grit, mostly flat calm colour with",
+  "tileset_id": "f2cdbeb4-bcc5-4a9d-9268-5aa5ade39aab"
+ },
+ "ts_heather3": {
+  "tool": "create_topdown_tileset",
+  "args": {
+   "lower_description": "a low carpet of purple heather, mostly flat calm colour with only a few sparse soft texture marks, large quiet areas, no speckles, no noise, low contrast",
+   "upper_description": "loose grey scree gravel, mostly flat calm colour with only a few sparse soft texture marks, large quiet areas, no speckles, no noise, low contrast",
+   "mode": "pro",
+   "tile_size": 16,
+   "transition_size": 0.0,
+   "raggedness": 0.5,
+   "boundary_amplitude": 0.2,
+   "boundary_seed": 3,
+   "view": "high top-down",
+   "shading": "basic shading",
+   "detail": "low detail",
+   "palette_name": "MOSSlight"
+  },
+  "palette_families": [
+   "flower_p",
+   "stone",
+   "pebble",
+   "grass"
+  ],
+  "response": "id: d5d9ba80-6a03-4ef0-ac1a-5cac6b9694ae\nterrain: a low carpet of purple heather, mostly flat calm colour with only a few sparse soft texture marks, large quiet areas, no speckles, no noise, low contrast \u2192 loose grey scree gravel, mostly flat calm colour with only a few sparse soft texture marks, large quiet areas, no speckles, no noise, low contrast\ntiles: 16 (generating ~100s)\ncost: 15 generations, charged when it completes\n\nbase_tile_ids:\n  lower (a low carpet of purple heather, mostly flat calm colour with only a few sparse soft texture marks, large quiet areas, no speckles, no noise, low ",
+  "tileset_id": "d5d9ba80-6a03-4ef0-ac1a-5cac6b9694ae"
+ },
+ "ts_cave3": {
+  "tool": "create_topdown_tileset",
+  "args": {
+   "lower_description": "rough dark cave rock seen from above, mostly flat calm colour with only a few sparse soft texture marks, large quiet areas, no speckles, no noise, low contrast",
+   "upper_description": "dark packed cave floor of earth and fine gravel, mostly flat calm colour with only a few sparse soft texture marks, large quiet areas, no speckles, no noise, low contrast",
+   "mode": "pro",
+   "tile_size": 16,
+   "transition_size": 0.0,
+   "raggedness": 0.4,
+   "boundary_amplitude": 0.15,
+   "boundary_seed": 3,
+   "view": "high top-down",
+   "shading": "basic shading",
+   "detail": "low detail",
+   "palette_name": "MOSSlight"
+  },
+  "palette_families": [
+   "stone",
+   "earth",
+   "rubble",
+   "mud"
+  ],
+  "response": "id: c81d1d19-63d5-4c96-9ddc-b5889162a677\nterrain: rough dark cave rock seen from above, mostly flat calm colour with only a few sparse soft texture marks, large quiet areas, no speckles, no noise, low contrast \u2192 dark packed cave floor of earth and fine gravel, mostly flat calm colour with only a few sparse soft texture marks, large quiet areas, no speckles, no noise, low contrast\ntiles: 16 (generating ~100s)\ncost: 15 generations, charged when it completes\n\nbase_tile_ids:\n  lower (rough dark cave rock seen from above, mostly flat calm colour with only a few sparse soft texture marks, large quie",
+  "tileset_id": "c81d1d19-63d5-4c96-9ddc-b5889162a677"
+ },
+ "ts_marsh3": {
+  "tool": "create_topdown_tileset",
+  "args": {
+   "lower_description": "wet dark marsh mud with small still puddles, mostly flat calm colour with only a few sparse soft texture marks, large quiet areas, no speckles, no noise, low contrast",
+   "upper_description": "damp tussocky marsh grass in muted olive green, mostly flat calm colour with only a few sparse soft texture marks, large quiet areas, no speckles, no noise, low contrast",
+   "mode": "pro",
+   "tile_size": 16,
+   "transition_size": 0.0,
+   "raggedness": 0.5,
+   "boundary_amplitude": 0.2,
+   "boundary_seed": 3,
+   "view": "high top-down",
+   "shading": "basic shading",
+   "detail": "low detail",
+   "palette_name": "MOSSlight"
+  },
+  "palette_families": [
+   "mud",
+   "grass",
+   "water",
+   "moss"
+  ],
+  "response": "id: df0080fb-b6e2-4ea6-95ac-bfea1898edd0\nterrain: wet dark marsh mud with small still puddles, mostly flat calm colour with only a few sparse soft texture marks, large quiet areas, no speckles, no noise, low contrast \u2192 damp tussocky marsh grass in muted olive green, mostly flat calm colour with only a few sparse soft texture marks, large quiet areas, no speckles, no noise, low contrast\ntiles: 16 (generating ~100s)\ncost: 15 generations, charged when it completes\n\nbase_tile_ids:\n  lower (wet dark marsh mud with small still puddles, mostly flat calm colour with only a few sparse soft texture mark",
+  "tileset_id": "df0080fb-b6e2-4ea6-95ac-bfea1898edd0"
+ },
+ "cave_exit": {
+  "tool": "create_image_pro",
+  "description": "a rough rock ramp with old wooden steps leading up and out of a cave, a faint daylight glow at the top, seen from above. cozy top-down farming-game pixel art in the spirit of a handcrafted 16-bit valley, three-quarter top-down view, light from the upper left, soft dark selective outline, clean readable clusters, no ground, no cast shadow",
+  "size": [
+   40,
+   40
+  ],
+  "seed": 11,
+  "palette_families": [
+   "stone",
+   "earth",
+   "wood",
+   "rubble"
+  ],
+  "style_anchor": "src/oak/cand_06.png",
+  "job_id": "a2009181-96e0-4274-9cf5-38974709157d",
+  "candidates": 36,
+  "cost": "15 generations"
  }
 }

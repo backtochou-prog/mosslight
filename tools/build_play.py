@@ -117,6 +117,11 @@ inter = [
     {'id': 'log', 'label': 'Gather branches', 'x': 470, 'y': 360, 'r': 22, 'activity': 'gather_branches', 'text': 'You pull dry branches from beside the hollow log.'},
     {'id': 'rowan', 'label': 'Gather branches', 'x': 418, 'y': 188, 'r': 18, 'activity': 'gather_branches', 'text': 'You snap a few fallen rowan twigs. The berries can wait.'},
     {'id': 'outcrop', 'label': 'Gather stones', 'x': 326, 'y': 230, 'r': 26, 'activity': 'gather_stones', 'text': 'Loose stones around the mossy boulders. Good for a fire ring.'},
+    # Prompt 20: the ways out of the valley, and the hidden glade's old tree
+    {'id': 'to_highland', 'label': 'Climb the trail to the highlands', 'x': 104, 'y': 90, 'r': 20, 'travel': ['highland', 190, 428], 'text': 'The trail climbs out of the trees into the wind.'},
+    {'id': 'to_cave', 'label': 'Go down into the cave', 'x': 150, 'y': 140, 'r': 20, 'travel': ['cave', 384, 420], 'text': 'Cold air, and the drip of water somewhere below.'},
+    {'id': 'ancient_oak', 'label': 'Sit under the old oak', 'x': 66, 'y': 414, 'r': 26, 'activity': 'inspect', 'text': 'The hollow is big enough to sit in. Someone carved a spiral inside, long ago.'},
+    {'id': 'stilt_hut', 'label': 'Look at the stilt hut', 'x': 716, 'y': 448, 'r': 26, 'activity': 'inspect', 'text': 'Empty. A cup on the table, a net on the wall, the ladder rotted through.'},
     {'id': 'oak', 'label': 'Cut the big oak', 'x': 216, 'y': 212, 'r': 22, 'activity': 'cut_tree', 'text': 'You work at the old oak for a while. It is far from done.'},
 ]
 json.dump({'width': W, 'height': H, 'playable': sc.playable, 'spawn': [300, 318], 'interactables': inter,

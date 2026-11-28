@@ -178,3 +178,37 @@ def _organic(mm, c, sets):
     verge = ~zone & np.isin(c.a, G) & ~water
     c.a[verge] = out[verge]
     # Wang cells that hold water next to a repainted zone keep their tile; the seam is the same water tone
+    _marsh(mm, c, corner, G, WR)
+
+
+def _marsh(mm, c, corner, G, WR):
+    """THE SEDGE MARSH (Prompt 20): its own ground, not the meadow's. Inside the marsh the grass is the PixelLab marsh
+    set's tussock grass one step darker and duller, the mud is its wet peat with standing puddles, and the pools are
+    dark, still water with no bright shallows."""
+    import os as _os
+    if not _os.path.exists(_os.path.join(SRC, 'ts_marsh3', 'sheet.png')): return
+    from . import regions as R
+    from .palette import PAL
+    mud = (mm.m == MUD)
+    if not mud.any(): return
+    p = np.pad(mud, 3)
+    near = np.zeros_like(mud)
+    for dy in range(-3, 4):
+        for dx in range(-3, 4):
+            if dx * dx + dy * dy <= 10: near |= p[3 + dy:3 + dy + mud.shape[0], 3 + dx:3 + dx + mud.shape[1]]
+    zone = _field(mm, near, 81, amp=0.5, scale=14.0) > 0.5
+    mudpx = _field(mm, mud, 83, amp=0.45, scale=8.0) > 0.55
+    wet = _field(mm, corner == 'w', 85, amp=0.3, scale=7.0) > 0.5
+    grass_px = zone & np.isin(c.a, G) & ~mudpx
+    mg = R.fill('ts_marsh3', 'u')
+    darker = {g: G[max(0, i - 1)] for i, g in enumerate(G)}
+    vals = mg[grass_px]
+    c.a[grass_px] = np.vectorize(lambda v: darker.get(int(v), int(v)))(vals) if len(vals) else vals
+    mp = zone & mudpx & ~np.isin(c.a, WR)
+    c.a[mp] = R.fill('ts_marsh3', 'l')[mp]
+    pools = zone & np.isin(c.a, WR)
+    c.a[pools] = WR[1]
+    core = pools & ~_grow(~pools, 3)
+    c.a[core] = WR[0]
+    c.a[zone & ~pools & _grow(pools, 1)] = PAL.ramp('mud')[0]
+

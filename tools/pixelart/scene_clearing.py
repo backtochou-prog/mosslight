@@ -43,7 +43,7 @@ def build(lib) -> Scene:
         nb = sum(p[1 + dy:p.shape[0] - 1 + dy, 1 + dx:p.shape[1] - 1 + dx].astype(int) for dy in (-1, 0, 1) for dx in (-1, 0, 1) if (dx, dy) != (0, 0))
         mm.m[f & (nb <= 3)] = GRASS
     mm.metaball([(12, 10, 2.5)], FOREST)
-    mm.metaball([(4.2, 17.4, 2.9), (5.8, 18.6, 2.0), (2.8, 18.8, 1.8)], GRASS, threshold=0.85)     # THE HIDDEN GLADE: a small clearing deep in the west woods
+    mm.metaball([(4.0, 24.4, 2.8), (5.4, 25.4, 1.9), (2.8, 25.6, 1.7)], GRASS, threshold=0.85)     # THE HIDDEN GLADE: a small clearing deep in the west woods
     mm.metaball([(18.6, 17.2, 2.2), (15.6, 16.2, 1.6), (20.6, 17.6, 1.6), (12.6, 16.0, 1.2)], DIRT, threshold=0.9)    # the trodden camp ground
     # paths: the main way to the dock (widening at the camp), the narrow climb to the ruin
     main = Path([(4.5, 30.5), (6.5, 27), (9.5, 24), (13.5, 21.5), (17.5, 19.5), (22, 18.6), (26.5, 19.2), (30, 18.4), (33, 17.2)],
@@ -62,7 +62,7 @@ def build(lib) -> Scene:
             if mm.m[ty, tx] != GRASS: continue
             dd = clearing_dist(tx, ty); n = _vn(tx * 16, ty * 16, 120.0, 17) + (_vn(tx * 16, ty * 16, 48.0, 23) - .5) * .35
             if math.hypot(tx - 19, (ty - 16.5) * 1.3) < 6.5: continue                     # the camp stays in the light
-            if math.hypot(tx - 4.4, ty - 18) < 2.6: continue                               # so does the hidden glade: a pool of light in the dark wood
+            if math.hypot(tx - 4.2, ty - 25) < 2.6: continue                               # so does the hidden glade: a pool of light in the dark wood
             if dd > -1.6 or n > 0.62: sh[ty, tx] = True
     for _ in range(2):                                                                     # round the patches: no lone squares, no pinholes
         p_ = np.pad(sh, 1); nb = sum(p_[1 + dy:p_.shape[0] - 1 + dy, 1 + dx:p_.shape[1] - 1 + dx].astype(int) for dy in (-1, 0, 1) for dx in (-1, 0, 1) if (dx, dy) != (0, 0))
@@ -83,11 +83,12 @@ def build(lib) -> Scene:
         mm.litter_disc(x, y, r, 0.9)
     for ty in range(mm.h + 1):                                       # the hidden glade is light grass: a pool of sun in the dark wood
         for tx in range(mm.w + 1):
-            if math.hypot(tx - 4.4, (ty - 18.0) * 1.1) < 2.6 and mm.m[ty, tx] in (WORN, FOREST): mm.m[ty, tx] = GRASS
+            if math.hypot(tx - 4.2, (ty - 25.0) * 1.1) < 2.6 and mm.m[ty, tx] in (WORN, FOREST): mm.m[ty, tx] = GRASS
     # THE STONY RISE (north-west): the valley's bones come to the surface; bare rock shelves, a mossy step, thin soil
     # THE SEDGE MARSH (south-east, where the river spreads out below the bridge): mud flats, standing pools
-    mm.metaball([(37.6, 27.4, 2.6), (39.6, 29.4, 2.2), (46.0, 26.8, 2.4), (46.8, 29.6, 2.2), (44.2, 25.2, 1.4)], MUD, threshold=0.85)
-    mm.pond([(37.4, 28.2, 1.25), (46.4, 27.6, 1.15), (39.2, 30.0, 1.0)], deep_threshold=9, shore=False)
+    mm.metaball([(37.6, 27.4, 2.6), (39.6, 29.4, 2.2), (46.0, 26.8, 2.4), (46.8, 29.6, 2.2), (44.2, 25.2, 1.4),
+                 (35.4, 26.2, 2.0), (38.6, 25.6, 1.7), (45.6, 25.0, 1.5), (36.0, 28.4, 1.8)], MUD, threshold=0.85)     # the marsh is a place now, not a corner
+    mm.pond([(37.4, 28.2, 1.25), (46.4, 27.6, 1.15), (39.2, 30.0, 1.0), (35.6, 26.8, 0.95), (45.2, 25.4, 0.8)], deep_threshold=9, shore=False)
 
     ctx = C.Context(sc, lib, seed=2026, paths=[main, branch],
                     keepouts=[(272, 250, 48), (318, 276, 34), (560, 290, 40), (616, 100, 60), (418, 190, 18), (330, 224, 40), (470, 358, 44), (654, 380, 70)])
@@ -117,19 +118,24 @@ def build(lib) -> Scene:
         put(nm, x, y, fl)
     # THE STONY RISE — rock shelves stepping up toward the north-west woods, dark firs on the thin soil, heather in
     # the cracks, scree fallen to the foot of each shelf. A different place from the meadow a few steps away.
-    for (nm, x, y, fl) in (('pine_0', 44, 118, False), ('ledge_2', 82, 112, False), ('pine_1', 128, 92, True), ('ledge_0', 150, 120, True),
+    for (nm, x, y, fl) in (('pine_0', 44, 118, False), ('ledge_2', 82, 112, False), ('pine_1', 128, 92, True), ('cave_mouth', 150, 128, False),
                            ('ledge_1', 58, 146, False), ('pine_0', 178, 112, False), ('pine_1', 26, 150, True), ('heather_0', 104, 126, False),
                            ('heather_1', 124, 132, False), ('heather_0', 74, 156, True), ('rock_s0', 116, 116, False), ('rock_s2', 168, 128, False),
                            ('rock_m0', 36, 160, False), ('heather_1', 160, 140, True), ('rock_s1', 92, 160, False), ('tuft_2', 140, 138, False)):
         put(nm, x, y, fl)
-    # THE SEDGE MARSH — where the river slows and spreads below the bridge: sedge tussocks, cattails at the pool
-    # edges, lily pads on the still water, a willow leaning over it, a drowned tree gone silver.
-    for (nm, x, y, fl) in (('willow_1', 618, 446, False), ('dead_0', 708, 430, True), ('sedge_0', 586, 436, False), ('sedge_1', 628, 432, True),
-                           ('cattail_tall', 606, 458, False), ('sedge_0', 730, 432, True), ('cattail_tall', 736, 458, True), ('sedge_1', 756, 448, False),
-                           ('marsh_grass', 662, 428, False), ('reeds_1', 584, 462, False), ('marsh_grass', 690, 452, True), ('sedge_1', 650, 464, False)):
+    sc.add(lib['signpost'], 104, 78)                                   # the trail up to the highlands starts here
+    # THE SEDGE MARSH — where the river slows and spreads below the bridge. Darker ground, still black pools, dead silver
+    # snags, bog cotton, sedge; an abandoned stilt hut nobody admits to having built; an old boardwalk carrying the east
+    # path over the soft ground; and the marsh-lamps, strange curled plants whose bulbs glow after dark.
+    for (nm, x, y, fl) in (('stilt_hut', 716, 444, False), ('willow_1', 588, 448, False), ('snag_0', 640, 420, False), ('snag_1', 756, 406, True),
+                           ('sedge_0', 568, 418, False), ('sedge_1', 612, 432, True), ('cattail_tall', 606, 458, False), ('sedge_0', 740, 430, True),
+                           ('cattail_tall', 690, 448, True), ('marsh_grass', 662, 430, False), ('reeds_1', 584, 462, False), ('marsh_grass', 548, 406, True),
+                           ('bog_cotton_0', 560, 434, False), ('bog_cotton_1', 626, 442, False), ('bog_cotton_0', 676, 422, True), ('bog_cotton_1', 750, 440, False),
+                           ('marsh_lamp_0', 598, 426, False), ('marsh_lamp_1', 666, 442, True), ('marsh_lamp_0', 734, 420, False)):
         put(nm, x, y, fl)
-    for (nm, x, y) in (('lily_0', 598, 452), ('lily_2', 608, 446), ('lily_3', 744, 444), ('lily_1', 736, 440), ('lily_2', 626, 478)):
+    for (nm, x, y) in (('lily_0', 598, 452), ('lily_2', 572, 428), ('lily_3', 744, 444), ('lily_1', 726, 404), ('boardwalk_0', 604, 394), ('boardwalk_1', 712, 396)):
         sc.add(lib[nm], x, y, layer='ground')
+    MARSH_LAMPS = [(598, 406), (666, 422), (734, 400)]
     # WAYMARKS — a sign where the ruin path leaves the main path; a split-rail fence keeping the east path off the soft marsh edge
     for (nm, x, y, fl) in (('signpost', 474, 232, False), ('fence_3', 574, 406, False), ('fence_2', 622, 410, True)):
         put(nm, x, y, fl)
@@ -158,12 +164,14 @@ def build(lib) -> Scene:
 
     # THE HIDDEN GLADE - an ancient hollow oak alone in a ring of light, wood sorrel and mushrooms at its roots,
     # a mossy stump where someone once sat. Found by walking into the west woods; nothing points to it.
-    put('ancient_oak', 66, 284)
-    for (nm, x, y, fl) in (('stump_moss_1', 36, 300, False), ('sorrel_0', 48, 300, False), ('sorrel_1', 92, 296, True), ('sorrel_0', 84, 306, False),
-                           ('shrooms_tan', 104, 284, False), ('shrooms_red', 28, 274, True), ('fern_a', 112, 268, False), ('fern_c', 22, 292, True)):
+    put('ancient_oak', 66, 404)
+    for (nm, x, y, fl) in (('stump_moss_1', 34, 420, False), ('sorrel_0', 48, 420, False), ('sorrel_1', 92, 416, True), ('sorrel_0', 84, 428, False),
+                           ('shrooms_tan', 104, 404, False), ('shrooms_red', 30, 394, True), ('fern_a', 112, 388, False), ('fern_c', 22, 412, True),
+                           # the screen: a thicket between the glade and the path, so it is found, not seen
+                           ('bush_b', 128, 380, False), ('bush_c', 136, 412, True), ('fern_b', 124, 432, False), ('bush_a', 116, 352, False)):
         put(nm, x, y, fl)
-    sc.add(lib['gd_leafbed_0'], 60, 312, layer='ground'); sc.add(lib['gd_leafbed_1'], 98, 314, layer='ground')
-    ctx.keepouts += [(70, 296, 58), (56, 350, 34), (112, 348, 30)]        # the glade stays a glade, open to the south so its crowns don't hide it                                   # the glade stays a glade
+    sc.add(lib['gd_leafbed_0'], 60, 432, layer='ground'); sc.add(lib['gd_leafbed_1'], 98, 434, layer='ground')
+    ctx.keepouts += [(66, 410, 54)]        # the glade stays a glade, open to the south so its crowns don't hide it                                   # the glade stays a glade
     # ------------------------------------------------------------------ rules
     # WOODLAND IDENTITIES - the woods are not one forest repeated:
     #   north (toward the ruin): a light BIRCH GROVE, white trunks and airy crowns, firs where it meets the stony rise
@@ -174,13 +182,13 @@ def build(lib) -> Scene:
         if north:
             if tx < 16: return r_.choice(['pine_0', 'pine_1', 'birch2_0', 'pine_new0'])
             return r_.choice(['birch2_0', 'birch2_1', 'birch2_2', 'birch2_3', 'birch2_1'] if band else ['birch2_0', 'birch2_3', 'oak_1', 'rowan_0'])
-        if band == 0: return r_.choice(['oak_0', 'oak_1', 'oak_2', 'oak_3', 'beech_0', 'rowan_0'])
-        return r_.choice(['beech_0', 'beech_1', 'beech_2', 'oak_0', 'oak_2', 'beech_1'])
+        if band == 0: return r_.choice(['oak_0', 'oak_1', 'oak_2', 'oak_3', 'green_beech_0', 'rowan_0'])
+        return r_.choice(['beech_0', 'beech_1', 'beech_2', 'green_beech_0', 'green_beech_1', 'oak_0', 'oak_2'])     # copper beeches: the deep wood's colour
     def exclude(tx, ty):
         if ty < 4.4: return True
         if tx < 12.5 and ty < 9.5: return True                     # the stony rise is planted by hand
-        if math.hypot(tx - 4.4, ty - 18.2) < 4.2: return True          # the hidden glade is planted by hand
-        if (tx > 35.5 and ty > 24.5): return True                   # so is the marsh
+        if math.hypot(tx - 4.2, ty - 25.2) < 4.0: return True          # the hidden glade is planted by hand
+        if (tx > 33.5 and ty > 23.2): return True                   # so is the marsh
         for (rx, ry) in ((48, 9), (46, 11.5), (44, 13), (39.8, 21), (40.4, 23.5), (42, 25.6), (43.4, 27.6), (42.8, 29.5)):
             if math.hypot(tx - rx, ty - ry) < 4.6: return True
         # the south-west leg of the main path stays open too
@@ -211,7 +219,7 @@ def build(lib) -> Scene:
     rr = _r.Random(77)
     deep = [p for p in sc.placements if 'tree' in p.sprite.tags and p.layer == 'ysort' and clearing_dist(p.x / T, p.y / T) > 0.6 and p.sprite.name != 'ancient_oak']
     for p in deep:
-        nm = p.sprite.name; beech = nm.startswith(('beech', 'oak'))
+        nm = p.sprite.name; beech = nm.startswith(('beech', 'green_beech', 'oak'))
         k = rr.random()
         if beech and k < 0.28: ctx.place(rr.choice(['roots_0', 'roots_1', 'roots_2']), p.x + rr.choice((-14, 14)), p.y + 6)
         elif k < 0.48: sc.add(lib[rr.choice(['gd_leafbed_0', 'gd_leafbed_1'])], p.x + rr.randint(-18, 18), p.y + rr.randint(6, 14), layer='ground')
@@ -259,6 +267,7 @@ def build(lib) -> Scene:
             lx_, ly_ = (int(p_.x - p_.sprite.ox + xs_.mean()), int(p_.y - p_.sprite.oy + ys_.mean())) if len(xs_) else (p_.x, p_.y - 20)
             sc.lights.append(Light(lx_, ly_ + 8, 46, color=(1.0, 0.84, 0.58), intensity=0.8))
     sc.lights.append(Light(318, 262, 50, color=(1.0, 0.72, 0.42), intensity=0.95))
+    for (x, y) in MARSH_LAMPS: sc.lights.append(Light(x, y, 13, color=(0.72, 1.0, 0.62), intensity=0.65))      # the marsh-lamps' glow
     sc.lights.append(Light(272, 236, 34, color=(1.0, 0.80, 0.55), intensity=0.6))
     sc.lights.append(Light(592, 262, 52, color=(1.0, 0.84, 0.58)))
     sc.lights.append(Light(612, 82, 48, color=(1.0, 0.84, 0.58), intensity=0.9))

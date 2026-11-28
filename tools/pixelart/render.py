@@ -115,7 +115,8 @@ class Scene:
     def render_indexed(self, tiles: TerrainTiles, night=False, season='spring', debug_extra=None) -> Canvas:
         self.season = season
         from . import pl_terrain
-        if getattr(self, 'terrain_style', '') == 'pixellab' and pl_terrain.available(): c = pl_terrain.render(self.mm)     # PixelLab Wang sets
+        if getattr(self, 'ground_fn', None): c = self.ground_fn(self)                                               # regions compose their own ground (regions.py)
+        elif getattr(self, 'terrain_style', '') == 'pixellab' and pl_terrain.available(): c = pl_terrain.render(self.mm)     # PixelLab Wang sets
         else: c = render_terrain(self.mm, tiles)
         if getattr(self, 'terrain_style', '') != 'pixellab': water_depth_pass(c)
         from .canvas import refine

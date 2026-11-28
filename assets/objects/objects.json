@@ -4591,66 +4591,6 @@
   "solid": false,
   "trunk_top": null
  },
- "beech_0": {
-  "w": 48,
-  "h": 75,
-  "origin": [
-   24,
-   74
-  ],
-  "shadow": [
-   18,
-   4,
-   6,
-   -1
-  ],
-  "tags": [
-   "tree",
-   "ysort"
-  ],
-  "solid": true,
-  "trunk_top": 74
- },
- "beech_1": {
-  "w": 51,
-  "h": 79,
-  "origin": [
-   27,
-   78
-  ],
-  "shadow": [
-   19,
-   4,
-   6,
-   -1
-  ],
-  "tags": [
-   "tree",
-   "ysort"
-  ],
-  "solid": true,
-  "trunk_top": 78
- },
- "beech_2": {
-  "w": 48,
-  "h": 75,
-  "origin": [
-   23,
-   74
-  ],
-  "shadow": [
-   18,
-   4,
-   6,
-   -1
-  ],
-  "tags": [
-   "tree",
-   "ysort"
-  ],
-  "solid": true,
-  "trunk_top": 74
- },
  "birch2_0": {
   "w": 33,
   "h": 65,
@@ -5095,6 +5035,705 @@
    "solid"
   ],
   "solid": true,
+  "trunk_top": null
+ },
+ "beech_0": {
+  "w": 44,
+  "h": 71,
+  "origin": [
+   21,
+   70
+  ],
+  "shadow": [
+   16,
+   4,
+   6,
+   -1
+  ],
+  "tags": [
+   "tree",
+   "ysort"
+  ],
+  "solid": true,
+  "trunk_top": null
+ },
+ "beech_1": {
+  "w": 45,
+  "h": 64,
+  "origin": [
+   22,
+   63
+  ],
+  "shadow": [
+   17,
+   4,
+   6,
+   -1
+  ],
+  "tags": [
+   "tree",
+   "ysort"
+  ],
+  "solid": true,
+  "trunk_top": null
+ },
+ "beech_2": {
+  "w": 44,
+  "h": 71,
+  "origin": [
+   21,
+   70
+  ],
+  "shadow": [
+   16,
+   4,
+   6,
+   -1
+  ],
+  "tags": [
+   "tree",
+   "ysort"
+  ],
+  "solid": true,
+  "trunk_top": null
+ },
+ "green_beech_0": {
+  "w": 48,
+  "h": 75,
+  "origin": [
+   24,
+   74
+  ],
+  "shadow": [
+   18,
+   4,
+   6,
+   -1
+  ],
+  "tags": [
+   "tree",
+   "ysort"
+  ],
+  "solid": true,
+  "trunk_top": 74
+ },
+ "green_beech_1": {
+  "w": 51,
+  "h": 79,
+  "origin": [
+   27,
+   78
+  ],
+  "shadow": [
+   19,
+   4,
+   6,
+   -1
+  ],
+  "tags": [
+   "tree",
+   "ysort"
+  ],
+  "solid": true,
+  "trunk_top": 78
+ },
+ "stilt_hut": {
+  "w": 58,
+  "h": 65,
+  "origin": [
+   29,
+   64
+  ],
+  "shadow": [
+   26,
+   5,
+   6,
+   -1
+  ],
+  "tags": [
+   "structure",
+   "ysort"
+  ],
+  "solid": true,
+  "trunk_top": null
+ },
+ "snag_0": {
+  "w": 28,
+  "h": 50,
+  "origin": [
+   13,
+   49
+  ],
+  "shadow": [
+   10,
+   4,
+   6,
+   -1
+  ],
+  "tags": [
+   "tree",
+   "ysort"
+  ],
+  "solid": true,
+  "trunk_top": null
+ },
+ "snag_1": {
+  "w": 28,
+  "h": 49,
+  "origin": [
+   16,
+   48
+  ],
+  "shadow": [
+   10,
+   4,
+   6,
+   -1
+  ],
+  "tags": [
+   "tree",
+   "ysort"
+  ],
+  "solid": true,
+  "trunk_top": null
+ },
+ "bog_cotton_0": {
+  "w": 16,
+  "h": 17,
+  "origin": [
+   8,
+   16
+  ],
+  "shadow": null,
+  "tags": [
+   "plant",
+   "ysort",
+   "flower"
+  ],
+  "solid": false,
+  "trunk_top": null
+ },
+ "bog_cotton_1": {
+  "w": 16,
+  "h": 15,
+  "origin": [
+   8,
+   14
+  ],
+  "shadow": null,
+  "tags": [
+   "plant",
+   "ysort",
+   "flower"
+  ],
+  "solid": false,
+  "trunk_top": null
+ },
+ "marsh_lamp_0": {
+  "w": 22,
+  "h": 30,
+  "origin": [
+   11,
+   29
+  ],
+  "shadow": null,
+  "tags": [
+   "plant",
+   "ysort",
+   "mushroom"
+  ],
+  "solid": false,
+  "trunk_top": null
+ },
+ "marsh_lamp_1": {
+  "w": 21,
+  "h": 29,
+  "origin": [
+   10,
+   28
+  ],
+  "shadow": null,
+  "tags": [
+   "plant",
+   "ysort",
+   "mushroom"
+  ],
+  "solid": false,
+  "trunk_top": null
+ },
+ "boardwalk_0": {
+  "w": 50,
+  "h": 18,
+  "origin": [
+   25,
+   16
+  ],
+  "shadow": null,
+  "tags": [
+   "ground"
+  ],
+  "solid": false,
+  "trunk_top": null
+ },
+ "boardwalk_1": {
+  "w": 49,
+  "h": 19,
+  "origin": [
+   24,
+   17
+  ],
+  "shadow": null,
+  "tags": [
+   "ground"
+  ],
+  "solid": false,
+  "trunk_top": null
+ },
+ "wind_pine_0": {
+  "w": 37,
+  "h": 50,
+  "origin": [
+   13,
+   49
+  ],
+  "shadow": [
+   14,
+   4,
+   6,
+   -1
+  ],
+  "tags": [
+   "tree",
+   "ysort"
+  ],
+  "solid": true,
+  "trunk_top": 34
+ },
+ "wind_pine_1": {
+  "w": 36,
+  "h": 50,
+  "origin": [
+   15,
+   49
+  ],
+  "shadow": [
+   13,
+   4,
+   6,
+   -1
+  ],
+  "tags": [
+   "tree",
+   "ysort"
+  ],
+  "solid": true,
+  "trunk_top": 47
+ },
+ "menhir_ring": {
+  "w": 48,
+  "h": 39,
+  "origin": [
+   24,
+   38
+  ],
+  "shadow": [
+   21,
+   4,
+   2,
+   0
+  ],
+  "tags": [
+   "rock",
+   "ysort",
+   "solid"
+  ],
+  "solid": true,
+  "trunk_top": null
+ },
+ "cliff_0": {
+  "w": 61,
+  "h": 35,
+  "origin": [
+   30,
+   34
+  ],
+  "shadow": [
+   27,
+   4,
+   2,
+   0
+  ],
+  "tags": [
+   "rock",
+   "ysort",
+   "solid"
+  ],
+  "solid": true,
+  "trunk_top": null
+ },
+ "cliff_1": {
+  "w": 61,
+  "h": 34,
+  "origin": [
+   30,
+   33
+  ],
+  "shadow": [
+   27,
+   4,
+   2,
+   0
+  ],
+  "tags": [
+   "rock",
+   "ysort",
+   "solid"
+  ],
+  "solid": true,
+  "trunk_top": null
+ },
+ "juniper_0": {
+  "w": 28,
+  "h": 22,
+  "origin": [
+   14,
+   21
+  ],
+  "shadow": [
+   12,
+   3,
+   2,
+   0
+  ],
+  "tags": [
+   "plant",
+   "ysort",
+   "shrub",
+   "solid"
+  ],
+  "solid": true,
+  "trunk_top": null
+ },
+ "juniper_1": {
+  "w": 28,
+  "h": 21,
+  "origin": [
+   14,
+   20
+  ],
+  "shadow": [
+   12,
+   3,
+   2,
+   0
+  ],
+  "tags": [
+   "plant",
+   "ysort",
+   "shrub",
+   "solid"
+  ],
+  "solid": true,
+  "trunk_top": null
+ },
+ "gorse_0": {
+  "w": 28,
+  "h": 23,
+  "origin": [
+   14,
+   22
+  ],
+  "shadow": [
+   12,
+   3,
+   2,
+   0
+  ],
+  "tags": [
+   "plant",
+   "ysort",
+   "shrub",
+   "solid"
+  ],
+  "solid": true,
+  "trunk_top": null
+ },
+ "gorse_1": {
+  "w": 28,
+  "h": 23,
+  "origin": [
+   14,
+   22
+  ],
+  "shadow": [
+   12,
+   3,
+   2,
+   0
+  ],
+  "tags": [
+   "plant",
+   "ysort",
+   "shrub",
+   "solid"
+  ],
+  "solid": true,
+  "trunk_top": null
+ },
+ "cairn": {
+  "w": 27,
+  "h": 36,
+  "origin": [
+   13,
+   35
+  ],
+  "shadow": [
+   12,
+   4,
+   2,
+   0
+  ],
+  "tags": [
+   "rock",
+   "ysort",
+   "solid"
+  ],
+  "solid": true,
+  "trunk_top": null
+ },
+ "crystals_0": {
+  "w": 28,
+  "h": 30,
+  "origin": [
+   14,
+   29
+  ],
+  "shadow": [
+   12,
+   3,
+   2,
+   0
+  ],
+  "tags": [
+   "rock",
+   "ysort",
+   "solid"
+  ],
+  "solid": true,
+  "trunk_top": null
+ },
+ "crystals_1": {
+  "w": 28,
+  "h": 30,
+  "origin": [
+   14,
+   29
+  ],
+  "shadow": [
+   12,
+   3,
+   2,
+   0
+  ],
+  "tags": [
+   "rock",
+   "ysort",
+   "solid"
+  ],
+  "solid": true,
+  "trunk_top": null
+ },
+ "crystals_2": {
+  "w": 28,
+  "h": 30,
+  "origin": [
+   14,
+   29
+  ],
+  "shadow": [
+   12,
+   3,
+   2,
+   0
+  ],
+  "tags": [
+   "rock",
+   "ysort",
+   "solid"
+  ],
+  "solid": true,
+  "trunk_top": null
+ },
+ "cave_shrooms_0": {
+  "w": 28,
+  "h": 26,
+  "origin": [
+   14,
+   25
+  ],
+  "shadow": null,
+  "tags": [
+   "plant",
+   "ysort",
+   "mushroom"
+  ],
+  "solid": false,
+  "trunk_top": null
+ },
+ "cave_shrooms_1": {
+  "w": 31,
+  "h": 26,
+  "origin": [
+   15,
+   25
+  ],
+  "shadow": null,
+  "tags": [
+   "plant",
+   "ysort",
+   "mushroom"
+  ],
+  "solid": false,
+  "trunk_top": null
+ },
+ "stalagmite_0": {
+  "w": 24,
+  "h": 34,
+  "origin": [
+   12,
+   33
+  ],
+  "shadow": [
+   10,
+   4,
+   2,
+   0
+  ],
+  "tags": [
+   "rock",
+   "ysort",
+   "solid"
+  ],
+  "solid": true,
+  "trunk_top": null
+ },
+ "stalagmite_1": {
+  "w": 24,
+  "h": 34,
+  "origin": [
+   12,
+   33
+  ],
+  "shadow": [
+   10,
+   4,
+   2,
+   0
+  ],
+  "tags": [
+   "rock",
+   "ysort",
+   "solid"
+  ],
+  "solid": true,
+  "trunk_top": null
+ },
+ "cave_pillar_0": {
+  "w": 24,
+  "h": 35,
+  "origin": [
+   12,
+   34
+  ],
+  "shadow": [
+   10,
+   4,
+   2,
+   0
+  ],
+  "tags": [
+   "rock",
+   "ysort",
+   "solid"
+  ],
+  "solid": true,
+  "trunk_top": null
+ },
+ "cave_pillar_1": {
+  "w": 25,
+  "h": 35,
+  "origin": [
+   12,
+   34
+  ],
+  "shadow": [
+   11,
+   4,
+   2,
+   0
+  ],
+  "tags": [
+   "rock",
+   "ysort",
+   "solid"
+  ],
+  "solid": true,
+  "trunk_top": null
+ },
+ "shrine": {
+  "w": 36,
+  "h": 39,
+  "origin": [
+   18,
+   38
+  ],
+  "shadow": [
+   16,
+   4,
+   2,
+   0
+  ],
+  "tags": [
+   "rock",
+   "ysort",
+   "solid"
+  ],
+  "solid": true,
+  "trunk_top": null
+ },
+ "cave_mouth": {
+  "w": 70,
+  "h": 54,
+  "origin": [
+   35,
+   53
+  ],
+  "shadow": [
+   31,
+   6,
+   2,
+   0
+  ],
+  "tags": [
+   "rock",
+   "ysort",
+   "solid"
+  ],
+  "solid": true,
+  "trunk_top": null
+ },
+ "cave_exit": {
+  "w": 32,
+  "h": 33,
+  "origin": [
+   16,
+   31
+  ],
+  "shadow": null,
+  "tags": [
+   "ground"
+  ],
+  "solid": false,
   "trunk_top": null
  },
  "forage_basket": {

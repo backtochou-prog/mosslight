@@ -72,6 +72,38 @@ resolution from smooth fields, so the edges are organic and never 16 px steps.
 **Lakeside.** Stones half-sunk in the shallows, driftwood on the sand bank, water iris on the soft banks, and a carved
 standing stone off the far bank, seen from the dock.
 
-**Still to come:** marsh (it exists in the south-east but needs its own darker identity), rocky highlands and
-underground areas. Highlands and underground need the engine to support more than one map: the browser build
-hard-codes the single 768×480 valley in about 70 places.
+## Biomes, part 2: marsh, highlands, underground; corrections (Prompt 20)
+
+**Corrections.**
+- The hidden glade moved deep into the south-west wood, about 290 px from the fire, behind a thicket that screens it
+  from the path.
+- The deep wood's own tree is now the copper beech: a tall oval crown in copper-maroon (the berry reds remapped onto
+  the mushroom-cap reds). It is mixed with green beeches and oaks, so the woods are not all red.
+
+**The marsh** (valley south-east, `pl_terrain._marsh`).
+- Its own ground: the PixelLab marsh set's tussock grass one step darker, wet peat with standing puddles, and dark
+  pools with no bright shallows.
+- Grown from a corner into a place, with silver snags, bog cotton, sedge, a boardwalk carrying the east path, and an
+  abandoned stilt hut (a landmark you can inspect).
+- Marsh-lamps: curled plants whose bulbs glow green after dark.
+
+**More maps.** Regions are separate 768×480 maps (`tools/pixelart/regions.py`, exported by `tools/build_regions.py`
+to `assets/regions/<id>/`). The runtime `World` in `play.html` swaps a region's layers in place of the valley's. While
+you are away, the valley's folk, festivals, building, fishing, gathering nodes and night creatures stay home. Saves
+record the region; older saves open in the valley. Region ground is composed at pixel resolution from smooth fields
+and PixelLab ground textures, with marks gathered in loose drifts, never a repeating grid.
+
+**The Rocky Highlands.** Reached by the trail at the signpost on the stony rise.
+- Wiry olive heath, bare stone shelves, carpets of purple heather, and scree under the cliffs.
+- Two tiers split by long wandering cliff faces: a lit top, strata, a shadowed foot. The path climbs through one gap.
+- Wind-bent pines in small groups, with juniper and gorse.
+- Landmarks: a tarn, a cairn on the summit, and a forgotten ring of standing stones that glow faintly at night.
+
+**The Underground.** Reached through the cave mouth on the stony rise.
+- Chambers and tunnels in dark rock, with lit wall faces.
+- Each chamber is its own place: a crystal grotto, a hollow of glowing mushrooms, a still black pool, a shrine
+  carved with the same spiral as the lake stone, and a pocket of rare crystals behind a squeeze.
+- No sun and no weather. It is always night down there, lit only by what grows and shines in it (the player's
+  lantern helps).
+
+Tests: `tests/biome_tests.js` (16 checks).

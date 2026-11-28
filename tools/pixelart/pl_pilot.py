@@ -98,7 +98,6 @@ PICKS = {
     'gd_pebbles_0': ('gd_pebbles', 5, 'detail'), 'gd_pebbles_1': ('gd_pebbles', 18, 'detail'), 'gd_pebbles_2': ('gd_pebbles', 12, 'detail'),
     'gd_litter_0': ('gd_litter', 8, 'detail'), 'gd_litter_1': ('gd_litter', 19, 'detail'),
     # PROMPT 20 - woodland and lakeside identities
-    'beech_0': ('beech', 1, 'tree'), 'beech_1': ('beech', 6, 'tree'), 'beech_2': ('beech', 3, 'tree'),
     'birch2_0': ('birch2', 0, 'tree'), 'birch2_1': ('birch2', 3, 'tree'), 'birch2_2': ('birch2', 11, 'tree'), 'birch2_3': ('birch2', 13, 'tree'),
     'ancient_oak': ('ancient_oak', 1, 'tree'),
     'roots_0': ('roots', 3, 'log'), 'roots_1': ('roots', 0, 'log'), 'roots_2': ('roots', 24, 'log'),
@@ -110,6 +109,21 @@ PICKS = {
     'driftwood_0': ('driftwood', 11, 'log'), 'driftwood_1': ('driftwood', 12, 'log'),
     'iris_0': ('iris', 3, 'plant'), 'iris_1': ('iris', 7, 'plant'), 'iris_2': ('iris', 14, 'plant'),
     'lake_stone': ('lake_stone', 18, 'rock'),
+    # PROMPT 20 part 2 - copper beeches (the deep wood's own tree), the marsh, the highlands, the underground
+    'beech_0': ('beech_copper', 4, 'tree'), 'beech_1': ('beech_copper', 9, 'tree'), 'beech_2': ('beech_copper', 1, 'tree'),
+    'green_beech_0': ('beech', 1, 'tree'), 'green_beech_1': ('beech', 6, 'tree'),
+    'stilt_hut': ('stilt_hut', 2, 'tent'), 'snag_0': ('snag', 3, 'tree'), 'snag_1': ('snag', 8, 'tree'),
+    'bog_cotton_0': ('bog_cotton', 2, 'flower'), 'bog_cotton_1': ('bog_cotton', 12, 'flower'),
+    'marsh_lamp_0': ('marsh_lamp', 3, 'plant'), 'marsh_lamp_1': ('marsh_lamp', 7, 'plant'),
+    'boardwalk_0': ('boardwalk', 10, 'detail'), 'boardwalk_1': ('boardwalk', 13, 'detail'),
+    'wind_pine_0': ('wind_pine', 0, 'tree'), 'wind_pine_1': ('wind_pine', 3, 'tree'), 'menhir_ring': ('menhir_ring', 0, 'rock'),
+    'cliff_0': ('cliff', 1, 'rock'), 'cliff_1': ('cliff', 7, 'rock'), 'juniper_0': ('juniper', 3, 'bush'), 'juniper_1': ('juniper', 8, 'bush'),
+    'gorse_0': ('gorse', 1, 'bush'), 'gorse_1': ('gorse', 13, 'bush'), 'cairn': ('cairn', 7, 'rock'),
+    'crystals_0': ('crystals', 0, 'rock'), 'crystals_1': ('crystals', 6, 'rock'), 'crystals_2': ('crystals', 9, 'rock'),
+    'cave_shrooms_0': ('cave_shrooms', 5, 'plant'), 'cave_shrooms_1': ('cave_shrooms', 13, 'plant'),
+    'stalagmite_0': ('stalagmite', 0, 'rock'), 'stalagmite_1': ('stalagmite', 6, 'rock'),
+    'cave_pillar_0': ('cave_pillar', 1, 'rock'), 'cave_pillar_1': ('cave_pillar', 9, 'rock'),
+    'shrine': ('shrine', 5, 'rock'), 'cave_mouth': ('cave_mouth', 2, 'rock'), 'cave_exit': ('cave_exit', 1, 'detail'),
     'tuft_0': ('tuft', 3, 'plant'), 'tuft_1': ('tuft', 11, 'plant'), 'tuft_2': ('tuft', 23, 'plant'),
 }
 
@@ -119,6 +133,9 @@ def sprite_for(name, asset, k, kind, prev=None):
     fams = _families(asset)
     c, err = to_palette(load(asset, k), fams)
     c = despeckle(c)                                                      # lone specks out: the user found the art too noisy
+    if asset == 'beech_copper':                                           # copper-maroon, not cherry red: the two light berry tones move onto the deeper mushroom-cap reds
+        B, S = PAL.ramp('berry'), PAL.ramp('shroom')
+        c.a[c.a == B[1]] = S[1]; c.a[c.a == B[2]] = S[2]
     base = {'tree': ['wood', 'wood_grey', 'bark_birch'], 'log': None, 'rock': None}.get(kind)
     ox, oy = _origin(c, base)
     w = c.w

@@ -148,7 +148,7 @@ window.Survival = (() => {
     // v2 envelope: { app, v, sum, len, body }. The body is the game snapshot as JSON; sum is FNV-1a over the body, so a torn or edited save is caught.
     sum(str) { let h = 0x811c9dc5; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return h.toString(16); },
     snapshot() { const P = W.Player, WS = window.WeatherState || {}; return { version: this.VERSION, day: Clock.day, season: W.SeasonState.season, minutes: W.WorldClock.minutes, energy: Energy.current, maxEnergy: Energy.max, sleeping: false, record: Record.cur, days: Record.days,
-      player: P ? { x: Math.round(P.x * 10) / 10, y: Math.round(P.y * 10) / 10, facing: P.facing, flip: !!P.flip } : null, weather: { kind: WS.kind || 'clear', intensity: WS.intensity || 0, target: WS.target || 0, wind: WS.wind || 0, plan: Weather.snapshot() } }; },
+      player: P ? { x: Math.round(P.x * 10) / 10, y: Math.round(P.y * 10) / 10, facing: P.facing, flip: !!P.flip, region: (window.World && World.current) || 'valley' } : null, weather: { kind: WS.kind || 'clear', intensity: WS.intensity || 0, target: WS.target || 0, wind: WS.wind || 0, plan: Weather.snapshot() } }; },
     // read the best save there is: the main slot, else the backup, else the half-written temp; older plain saves are migrated
     read() { this.problems = []; const tryKey = k => { const raw = (() => { try { return localStorage.getItem(k); } catch (_) { return null; } })(); if (!raw) return null; try { const o = JSON.parse(raw);
         if (o && o.app === 'mosslight' && typeof o.body === 'string') { if (o.body.length !== o.len || this.sum(o.body) !== o.sum) { this.problems.push(k + ': checksum mismatch'); return null; } return this.migrate(JSON.parse(o.body)); }
@@ -169,7 +169,8 @@ window.Survival = (() => {
       Clock.day = s.day; W.SeasonState.season = s.season; W.WorldClock.minutes = s.minutes; Energy.max = s.maxEnergy || CFG.energy.max; Energy.set(s.energy);
       Record.cur = s.record || Record.cur; Record.days = s.days || []; Sleep.sleeping = false; Sleep.fade = 0;
       Clock.lastHour = Math.floor(s.minutes / 60); Clock.lastPhase = Clock.phase();   // no duplicate day/phase events on load
-      if (s.player && W.Player && W.Player.setPos && isFinite(s.player.x) && isFinite(s.player.y)) { W.Player.setPos(s.player.x, s.player.y); if (W.Player.blocked && W.Player.blocked(s.player.x, s.player.y) && W.DATA) { const sp = W.DATA.play.spawn; W.Player.setPos(sp[0], sp[1]); } W.Player.facing = s.player.facing || 'down'; W.Player.flip = !!s.player.flip; }
+      if (s.player && W.Player && W.Player.setPos && isFinite(s.player.x) && isFinite(s.player.y)) { W.Player.setPos(s.player.x, s.player.y); if (W.Player.blocked && W.Player.blocked(s.player.x, s.player.y) && W.DATA) { const sp = W.DATA.play.spawn; W.Player.setPos(sp[0], sp[1]); } W.Player.facing = s.player.facing || 'down'; W.Player.flip = !!s.player.flip;
+        if (window.World && (s.player.region || 'valley') !== World.current) World.go(s.player.region || 'valley', [s.player.x, s.player.y]); }          // older saves have no region: the valley
       if (s.weather && window.WeatherState) { const WS = window.WeatherState; WS.kind = s.weather.kind; WS.intensity = s.weather.intensity; WS.target = s.weather.target; WS.prevIntensity = 0; WS.wind = s.weather.wind || 0; Weather.restore(s.weather.plan); Weather.setKind = WS.kind; }
       emit('load', s); return true; },
   };

@@ -132,6 +132,7 @@ async function boot() {
   Social.init({ cast: CAST, atlas: await loadJSON('../assets/social/folk_atlas.json'), idx: await loadIdx('../assets/social/folk_idx.png'), portraits: await loadJSON('../assets/social/portraits.json'), pidx: await loadIdx('../assets/social/portraits_idx.png') },
     { Survival, Gather, Build, Monsters, Fishing, WorldClock, SeasonState, WeatherState, Player, Camera, DATA, touchOn: () => Touch.enabled });
   Festival.init(await loadJSON('../assets/festivals/festivals.json'), { Survival, Gather, Build, Monsters, Fishing, Social, WorldClock, SeasonState, WeatherState, Player, applyEvent: (n, keep) => { applyEvent(n, keep); }, tableDark: () => tableAt(SeasonState.season, WorldClock.hour(), true).darkness, waterPixels: (() => { let wp = null; return () => wp || (wp = (() => { const a = [], sp = DATA.idx.spring; for (let i = 0; i < sp.length; i++) if (CLS[sp[i]] & 2) a.push(i); return a; })()); })() });
+  World.gate();
   // one ribbon of tabs joins every book: whichever is open, the others are a tap away
   const shut = () => { Gather.UI.open = null; if (Build.UI.open) Build.UI.open = null; Fishing.Book.open = false; Monsters.Journal.open = false; Social.UI.journal = false; Festival.UI.open = false; };
   for (const [id, label, isOpen, open] of [
@@ -218,7 +219,7 @@ function lerp3(a, b, t) { return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1])
 function darknessAt(season, hour) { const kf = DATA.keyframes[season], hs = kf.hours, n = hs.length; for (let k = 0; k < n; k++) { const h0 = hs[k], h1 = hs[(k + 1) % n] + (k === n - 1 ? 24 : 0), hh = hour + ((k === n - 1 && hour < hs[0]) ? 24 : 0); if (hh >= h0 && hh <= h1) { let t = (hh - h0) / (h1 - h0); t = t * t * (3 - 2 * t); return kf.darkness[k] * (1 - t) + kf.darkness[(k + 1) % n] * t; } } return 1; }
 const SAT_BOOST = 0.28;
 function satBoost(c, k) { const lum = 0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2]; return [Math.max(0, Math.min(255, lum + (c[0] - lum) * k)), Math.max(0, Math.min(255, lum + (c[1] - lum) * k)), Math.max(0, Math.min(255, lum + (c[2] - lum) * k))]; }
-function tableAt(season, hour, darkOnly) { const kf = DATA.keyframes[season]; const hs = kf.hours, n = hs.length;
+function tableAt(season, hour, darkOnly) { if (window.World && World.dark()) hour = 1;          /* underground: no sun, only what the place lights itself */ const kf = DATA.keyframes[season]; const hs = kf.hours, n = hs.length;
   for (let k = 0; k < n; k++) { const h0 = hs[k]; const h1 = hs[(k + 1) % n] + (k === n - 1 ? 24 : 0); const hh = hour + ((k === n - 1 && hour < hs[0]) ? 24 : 0);
     if (hh >= h0 && hh <= h1) { let t = (hh - h0) / (h1 - h0); t = t * t * (3 - 2 * t); const a = kf.tables[k], b = kf.tables[(k + 1) % n];
       const dk = kf.darkness[k] * (1 - t) + kf.darkness[(k + 1) % n] * t, sk = 1 + SAT_BOOST * (1 - dk * .6); if (darkOnly) return { darkness: dk };      /* richer, storybook colour in daylight; a lighter touch at night */
@@ -246,7 +247,7 @@ function spawn(kind, n, wind) {
   }
 }
 function tickParticles(dt, time) {
-  const w = WeatherState, wind = w.wind, wk = w.kind, inten = w.intensity;
+  const w = WeatherState, under = window.World && World.dark(), wind = under ? 0 : w.wind, wk = under ? 'clear' : w.kind, inten = w.intensity;
   const want = { rain: wk === 'light_rain' ? 70 * inten : wk === 'heavy_rain' ? 260 * inten : 0, snow: wk === 'snow' ? 150 * inten : 0,
                  leaves: (SeasonState.season === 'autumn' && wind > 0.3) ? 18 * wind : 0 };
   for (const k of ['rain', 'snow', 'leaves']) { if (P[k].length < want[k]) spawn(k, Math.min(8, want[k] - P[k].length), wind); }
@@ -356,6 +357,7 @@ const Interaction = { current: null, message: null, msgT: 0,
     if (Input.consumeAction() && best && !Survival.Sleep.sleeping) {
       if (best.buildAct) { best.buildAct(); this.message = null; }
       else if (best.node) { const r = Gather.Gathering.attempt(best.node); this.message = r.ok ? null : r.reason; this.msgT = r.ok ? 0 : 2.6; }
+      else if (best.travel) { World.go(best.travel[0], [best.travel[1], best.travel[2]]); this.message = best.text || null; this.msgT = 2.4; }
       else if (best.sleep) { if (Survival.Sleep.start()) { this.message = null; } else { this.message = 'You just got up.'; this.msgT = 2; } }
       else if (best.activity) { const r = Survival.Activities.perform(best.activity, best.id); this.message = r.ok ? best.text + (r.night ? ' (after dark)' : '') : r.reason; this.msgT = r.ok ? 3.2 : 2.6; }
       else { this.message = best.text; this.msgT = 3.2; } } } };
@@ -455,7 +457,7 @@ const cv = document.getElementById('c'), ctx = cv.getContext('2d');
 let last = performance.now(), T = 0, state = { zoom: 3, viewport: true, ox: 60, oy: 90 }, simAcc = 0;
 const SIM_DT = 1 / 60;
 const depthNow = () => (EventState.current && DATA.depth[EventState.current.name]) || DATA.depth[SeasonState.season === 'winter' ? 'winter' : 'spring'];
-function simulate(dt) { simAcc += dt; let n = 0; const ax = (Survival.Sleep.sleeping || Survival.Activities.current || Gather.UI.open || Build.UI.busy() || Monsters.Journal.open || Fishing.busy() || Fishing.Book.open || Social.UI.journal || Festival.UI.open) ? [0, 0] : Input.axis(); Player.wantRun = !!Input.keys['r'] || (Input.touch.active && Math.hypot(Input.touch.x - Input.touch.ax, Input.touch.y - Input.touch.ay) > 21 * UI_SCALE); if (Player.running && Player.moving) { RUN_ACC += dt; if (RUN_ACC > 20) { RUN_ACC = 0; Survival.Energy.spend(1, 'running'); } } while (simAcc >= SIM_DT && n < 5) { Player.step(SIM_DT, ax); simAcc -= SIM_DT; n++; } Camera.update(dt); Interaction.update(dt); Survival.tick(dt, WorldClock.paused ? 0 : dt * WorldClock.effScale() / 60, Player.moving); Gather.tick(dt); Build.tick(dt); if (!Gather.UI.open && !Build.UI.open && !Monsters.Journal.open && !Fishing.Book.open && !Fishing.render.inVista() && !Social.busy()) Monsters.tick(dt); Fishing.tick(dt); Social.tick(dt); Festival.tick(dt); }
+function simulate(dt) { simAcc += dt; let n = 0; const ax = (Survival.Sleep.sleeping || Survival.Activities.current || Gather.UI.open || Build.UI.busy() || Monsters.Journal.open || Fishing.busy() || Fishing.Book.open || Social.UI.journal || Festival.UI.open) ? [0, 0] : Input.axis(); Player.wantRun = !!Input.keys['r'] || (Input.touch.active && Math.hypot(Input.touch.x - Input.touch.ax, Input.touch.y - Input.touch.ay) > 21 * UI_SCALE); if (Player.running && Player.moving) { RUN_ACC += dt; if (RUN_ACC > 20) { RUN_ACC = 0; Survival.Energy.spend(1, 'running'); } } while (simAcc >= SIM_DT && n < 5) { Player.step(SIM_DT, ax); simAcc -= SIM_DT; n++; } Camera.update(dt); Interaction.update(dt); Survival.tick(dt, WorldClock.paused ? 0 : dt * WorldClock.effScale() / 60, Player.moving); Gather.tick(dt); Build.tick(dt); if (!Gather.UI.open && !Build.UI.open && !Monsters.Journal.open && !Fishing.Book.open && !Fishing.render.inVista() && !Social.busy()) Monsters.tick(dt); Fishing.tick(dt); Social.tick(dt); Festival.tick(dt); World.tick(dt); }
 function frame(now) {
   const dt = Math.min(0.1, (now - last) / 1000); last = now; T += dt; const tf0 = performance.now();
   UIKit.tick(dt); const held = UIKit.paused() || UIKit.Map.open || portrait(); if (!held && window.MOSS_AUTOSAVE) { AUTO_T += dt; if (AUTO_T > 180) { AUTO_T = 0; MOSS_AUTOSAVE('timer'); } } if (SAVED_T > 0) SAVED_T -= dt;
@@ -463,7 +465,7 @@ function frame(now) {
   FT.mark('sim', tf0); let tq = performance.now();
   const season = SeasonState.season, hour = WorldClock.hour(), ev = EventState.current;
   const { table, darkness } = tableAt(season, hour);
-  let tab = gradeTable(table, WeatherState.kind, WeatherState.intensity, ev);
+  let tab = gradeTable(table, World.dark() ? 'clear' : WeatherState.kind, World.dark() ? 0 : WeatherState.intensity, ev);
   if (WeatherState.prevIntensity > 0.01) { const prev = gradeTable(table, WeatherState.prevKind, WeatherState.prevIntensity, ev); tab = tab.map((c, i) => lerp3(c, prev[i], WeatherState.prevIntensity * 0.5)); }
   const dayTab = DATA.keyframes[season].tables[2];
   const evl = ev && DATA.evlayers[ev.name]; const idx = evl ? evl.idx : DATA.idx[season], night = DATA.night, d = img.data;
@@ -601,7 +603,7 @@ let KIT_TOOK = false;
   cv.addEventListener('mousedown', e => { if (window.Sound && Sound.start) Sound.start(); const [x, y] = lp(e); if (UIKit.pointer(x / UI_SCALE, y / UI_SCALE)) { KIT_TOOK = true; return; } KIT_TOOK = false; if (UIKit.paused() || UIKit.Map.open) return; if (Festival.UI.open) { Festival.pointer(x, y, true); return; } if (Social.busy()) { Social.pointer(x, y, true); return; } if (Fishing.pointer(x, y, true)) e.stopPropagation(); }); addEventListener('mouseup', () => Fishing.pointer(0, 0, false)); cv.addEventListener('click', e => { if (KIT_TOOK) return; const [x, y] = lp(e); if (Fishing.busy() || Fishing.Book.open || Social.busy()) return; Build.UI.pointer(x, y, true); }); }
 window.CLSX = () => CLS; window.OFFC = () => off; window.PFX = P; window.SNOW = v => (v === undefined ? SNOWACC : (SNOWACC = v)); window.portraitNow = () => portrait(); window.DATA = DATA; window.tableAt = tableAt; window.Player = Player; window.Camera = Camera; window.WorldClock = WorldClock; window.WeatherState = WeatherState; window.SeasonState = SeasonState; window.Interaction = Interaction; window.Input = Input; window.SIM = { step: (axis, n) => { for (let i = 0; i < n; i++) Player.step(SIM_DT, axis); }, depthAt: (x, y) => DATA.depth[SeasonState.season === 'winter' ? 'winter' : 'spring'][y * W + x], blocked: (x, y) => Player.blocked(x, y) };
 $('event').onchange = e => applyEvent(e.target.value);
-function applyEvent(name, keep) { const ev = DATA.events[name]; EventState.current = ev || null; buildLightMap(ev ? ev.extra_lights : []); if (keep) return;
+function applyEvent(name, keep) { if (window.World && World.away()) { World.pendingEvent = name || null; return; } const ev = DATA.events[name]; EventState.current = ev || null; buildLightMap(ev ? ev.extra_lights : []); if (keep) return;
   if (ev) { SeasonState.season = ev.season; $('season').value = ev.season; WorldClock.minutes = ev.hour * 60; $('time').value = WorldClock.minutes | 0; WeatherState.set(ev.weather, ev.intensity); $('weather').value = ev.weather; $('intensity').value = ev.intensity * 100; } }
 const PRESETS = [['spring morning', 'spring', 7.5, 'clear', 0], ['spring afternoon', 'spring', 14, 'clear', 0], ['spring sunset', 'spring', 18.7, 'clear', 0], ['summer day', 'summer', 12, 'clear', 0],
   ['rainy autumn', 'autumn', 15, 'heavy_rain', 0.75], ['autumn fog dawn', 'autumn', 6.6, 'fog', 0.7], ['winter day snow', 'winter', 12, 'snow', 0.6], ['winter night snow', 'winter', 22, 'snow', 0.5],
@@ -613,6 +615,47 @@ function setPreset(n, instant = true) { const [lbl, s, h, w, i] = PRESETS[n]; $(
 window.setPreset = setPreset; window.WorldClock = WorldClock; window.WeatherState = WeatherState; window.SeasonState = SeasonState; window.viewState = state;
 addEventListener('keydown', e => { if (!LAB) return; if (e.key === ' ') $('play').click(); if (e.key === '[') WorldClock.minutes = (WorldClock.minutes - 30 + 1440) % 1440; if (e.key === ']') WorldClock.minutes = (WorldClock.minutes + 30) % 1440; });
 
+// ---------------------------------------------------------------- World: the valley and the regions beyond it (Prompt 20)
+// Every region is 768x480 like the valley; travelling swaps its layers in (scene, shadows, depth, collision, lights,
+// interactables) and keeps the valley's aside. The valley's own systems (folk, festivals, building, fishing, gathering
+// nodes, night creatures) stay home: while you are away they are paused and out of sight. Underground it is always night.
+const World = { current: 'valley', reg: null, home: null, cache: {}, busy: false, fade: 0, heldDirector: null, pendingEvent: undefined,
+  away() { return this.current !== 'valley'; }, dark() { return !!(this.reg && this.reg.dark); },
+  async load(id) { if (this.cache[id]) return this.cache[id]; const R = '../assets/regions/' + id + '/'; const j = await (await fetch(R + 'region.json')).json();
+    const idx = {}, shadow = {}, depth = {}; const once = {};
+    const li = async f => once[f] || (once[f] = await loadIdx(R + f));
+    for (const s of ['spring', 'summer', 'autumn', 'winter']) { idx[s] = await li(j.layers[s]); shadow[s] = { noon: await li(j.shadows[s].noon), long: await li(j.shadows[s].long) }; }
+    for (const s of ['spring', 'winter']) { const r = await loadRGB(R + j.depth[s]); const d = new Uint16Array(r.w * r.h); for (let i = 0; i < d.length; i++) d[i] = r.d[i * 4] | (r.d[i * 4 + 1] << 8); depth[s] = d; }
+    return this.cache[id] = { j, idx, shadow, depth, col: await loadIdx(R + j.collision), night: await loadIdx(R + j.night_layer) }; },
+  async go(id, at) { if (this.busy || id === this.current) { if (at) Player.setPos(at[0], at[1]); return; } this.busy = true; this.fade = 1;
+    try {
+      if (!this.home) this.home = { idx: DATA.idx, shadow: DATA.shadow, depth: DATA.depth, col: DATA.col, night: DATA.night, play: DATA.play, scene: DATA.scene };
+      if (id === 'valley') { const h = this.home; Object.assign(DATA, { idx: h.idx, shadow: h.shadow, depth: h.depth, col: h.col, night: h.night, play: h.play, scene: h.scene }); this.reg = null;
+        if (this.heldDirector !== null && window.Monsters) { Monsters.Director.t = this.heldDirector; this.heldDirector = null; }
+        const pe = this.pendingEvent; this.pendingEvent = undefined; this.current = 'valley'; if (pe !== undefined) applyEvent(pe, true); else buildLightMap(EventState.current ? EventState.current.extra_lights : []); }
+      else { const r = await this.load(id); const h = this.home;
+        if (!this.away()) this.pendingEvent = EventState.current ? EventState.current.name : null;
+        Object.assign(DATA, { idx: r.idx, shadow: r.shadow, depth: { spring: r.depth.spring, winter: r.depth.winter }, col: r.col, night: r.night,
+          play: Object.assign({}, h.play, { playable: r.j.playable, spawn: r.j.spawn, interactables: r.j.interactables }), scene: Object.assign({}, h.scene, { lights: r.j.lights, playable: r.j.playable }) });
+        this.reg = r.j; this.current = id; EventState.current = null;
+        if (window.Monsters) { Monsters.clearAll(); if (this.heldDirector === null) this.heldDirector = Monsters.Director.t; }
+        buildLightMap([]); }
+      window.FIREPX = null; CANVASPX = null;          /* the flicker caches belong to the map they were read from */
+      const p = at || DATA.play.spawn; Player.setPos(p[0], p[1]); Camera.init = false; BASE_VIEW = [-99, -99];
+      if (window.UIKit && UIKit.note) UIKit.note(({ valley: 'The valley', highland: 'The Rocky Highlands', cave: 'The Underground' })[id] || id);
+    } finally { this.busy = false; } },
+  tick(dt) { if (this.fade > 0) this.fade = Math.max(0, this.fade - dt * 1.6); if (this.away() && window.Monsters) Monsters.Director.t = 999; },
+  // the valley's systems answer "nothing here" while you are away
+  gate() { const g = (o, k, v) => { if (!o || typeof o[k] !== 'function') return; const f = o[k]; o[k] = function (...a) { return World.away() ? (typeof v === 'function' ? v.apply(this, a) : v) : f.apply(this, a); }; };
+    const no = () => {}, none = () => null;
+    g(Gather.Nodes, 'nearest', none); g(Gather.Nodes, 'visible', () => false);
+    g(Monsters, 'nearest', none); g(Monsters.render, 'items', no); g(Monsters, 'tick', no); g(Monsters, 'spawn', none);          /* the night creatures belong to the valley */
+    g(Social, 'nearest', none); g(Social.render, 'items', no); g(Social.render, 'drawWorld', no);
+    g(Festival, 'nearest', none); g(Festival, 'blocked', () => false); g(Festival.render, 'world', no); g(Festival.render, 'fx', no);
+    g(Build, 'nearest', none); g(Build.render, 'ground', no); g(Build.render, 'items', no); g(Build.render, 'roofs', no); g(Build.render, 'ghost', no);
+    g(Build, 'lights', () => []); g(Build, 'sheltered', () => false); g(Build, 'place', () => ({ ok: false, reason: 'You can only build in the valley.' }));
+    g(Fishing, 'nearest', none); g(Fishing.render, 'water', no); g(Fishing.render, 'sign', no); } };
+window.World = World;
 boot().catch(e => { const m = document.getElementById('loadmsg'); if (m) m.textContent = 'The journal would not open: ' + e.message + '. Try reloading the page.'; console.error(e); });
 </script>
 </body>

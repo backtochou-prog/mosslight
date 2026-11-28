@@ -69,6 +69,26 @@ ASSETS = {
     'driftwood': dict(w=40, h=16, fams=('wood_grey', 'moss'), d="a bleached silver-grey piece of driftwood lying on a lake shore, smooth and twisted"),
     'iris': dict(w=20, h=28, fams=('flower_b', 'flower_y', 'reed', 'grass'), d="a clump of wild water iris: tall sword-like leaves and two blue and yellow flowers"),
     'lake_stone': dict(w=32, h=48, fams=('stone', 'moss', 'ruin', 'water'), seed=7, d="an old mossy standing stone carved with a faint spiral, standing in shallow water at a lake edge, small ripples at its foot, a landmark"),
+    # PROMPT 20 part 2 - corrections, marsh, highlands, underground
+    'beech_copper': dict(w=44, h=80, fams=('leaf_litter', 'berry', 'wood_grey'), seed=13, d="a copper beech tree: a smooth silver-grey trunk and a tall oval crown of deep copper-red and burgundy leaves in a few large masses, simple clean shading"),
+    'bog_cotton': dict(w=16, h=16, fams=('flower_w', 'reed', 'grass'), d="a tiny clump of bog cotton: thin stems topped with small white fluffy tufts"),
+    'marsh_lamp': dict(w=20, h=28, fams=('glowshroom', 'reed', 'moss', 'forest'), d="a strange marsh plant: a curled stalk with a small softly glowing pale green bulb at its tip, a few broad dark leaves at its base"),
+    'boardwalk': dict(w=48, h=20, fams=('wood_grey', 'moss', 'mud'), d="a short stretch of an old rotting plank boardwalk lying on marsh mud, some planks broken and mossy, seen from above"),
+    'stilt_hut': dict(w=64, h=64, fams=('wood_grey', 'wood', 'moss', 'reed', 'canvas'), seed=7, d="an abandoned small marsh hut on wooden stilts with a sagging reed-thatched roof, a broken ladder, moss on the posts, a landmark"),
+    'snag': dict(w=32, h=56, fams=('wood_grey', 'moss'), d="a dead silver-grey tree snag in a bog, broken top, a few bare twisted branches, moss at the foot"),
+    'wind_pine': dict(w=44, h=60, fams=('pine', 'wood'), d="a wind-bent mountain pine leaning to one side, a flat-topped crown of dark needle clumps, twisted trunk"),
+    'juniper': dict(w=24, h=20, fams=('pine', 'wood', 'flower_b'), d="a low round juniper shrub of blue-green needles with a few dark blue berries"),
+    'gorse': dict(w=28, h=22, fams=('shrub', 'flower_y', 'wood'), d="a small gorse bush, spiky dark green with bright yellow flowers"),
+    'cairn': dict(w=24, h=36, fams=('stone', 'moss', 'pebble'), d="a stacked stone cairn: flat grey stones balanced in a small tower, lichen on them, a landmark on a hill"),
+    'menhir_ring': dict(w=64, h=48, fams=('stone', 'moss', 'ruin', 'grass'), seed=7, d="an old ring of five weathered standing stones, some leaning, with grass and moss around their feet, seen from above at an angle, a forgotten monument"),
+    'cliff': dict(w=64, h=40, fams=('stone', 'earth', 'moss', 'grass'), d="a section of a rocky cliff ledge seen from the front: a vertical grey rock face with cracks and strata, grass and moss along its top edge, a few fallen stones at its foot"),
+    'crystals': dict(w=24, h=28, fams=('ice', 'flower_p', 'stone'), d="a cluster of pale blue and violet crystals growing out of a dark rock, faceted, softly glowing tips"),
+    'cave_shrooms': dict(w=28, h=24, fams=('glowshroom', 'shroom_stem', 'stone', 'moss'), d="a cluster of tall pale cave mushrooms with softly glowing cyan caps growing from a rock"),
+    'stalagmite': dict(w=20, h=32, fams=('stone', 'rubble', 'earth'), d="a pair of cave stalagmites, tall pointed rock spires of layered grey and brown stone"),
+    'cave_pillar': dict(w=32, h=48, fams=('stone', 'rubble', 'moss'), d="a thick natural cave rock pillar, layered grey stone with a darker base, a little moss"),
+    'shrine': dict(w=48, h=48, fams=('ruin', 'stone', 'moss', 'ice', 'lantern_glass'), seed=7, d="a forgotten underground shrine: a carved stone arch with a worn spiral symbol and a small glowing crystal set in its keystone, moss and rubble at its foot, a landmark"),
+    'cave_mouth': dict(w=72, h=52, fams=('stone', 'moss', 'earth', 'grass'), seed=7, d="the entrance of a cave in a rocky hillside seen from the front: a dark arched opening in grey rock, moss and grass growing over the top, a few stones at its foot"),
+    'cave_exit': dict(w=40, h=40, fams=('stone', 'earth', 'wood', 'rubble'), d="a rough rock ramp with old wooden steps leading up and out of a cave, a faint daylight glow at the top, seen from above"),
 }
 
 
@@ -108,6 +128,14 @@ if __name__ == '__main__':
 GRASS_BASE = 'a056a28f-6107-4c23-9cee-4011af94f303'          # the approved grass (upper base tile of ts_grass_dirt2)
 CALM = "mostly flat calm colour with only a few sparse soft texture marks, large quiet areas, no speckles, no noise, low contrast"
 TILESETS = {
+    'ts_heath3': dict(lower="bare grey stone ground with fine cracks and a little grit, " + CALM, upper="short wiry upland heath grass in olive and straw tones, " + CALM,
+                      fams=('reed', 'worn', 'stone', 'earth', 'pebble'), transition=0.0, raggedness=0.4, amp=0.15, shading='basic shading', detail='low detail'),
+    'ts_heather3': dict(lower="a low carpet of purple heather, " + CALM, upper="loose grey scree gravel, " + CALM,
+                        fams=('flower_p', 'stone', 'pebble', 'grass'), transition=0.0, raggedness=0.5, amp=0.2, shading='basic shading', detail='low detail'),
+    'ts_cave3': dict(lower="rough dark cave rock seen from above, " + CALM, upper="dark packed cave floor of earth and fine gravel, " + CALM,
+                     fams=('stone', 'earth', 'rubble', 'mud'), transition=0.0, raggedness=0.4, amp=0.15, shading='basic shading', detail='low detail'),
+    'ts_marsh3': dict(lower="wet dark marsh mud with small still puddles, " + CALM, upper="damp tussocky marsh grass in muted olive green, " + CALM,
+                      fams=('mud', 'grass', 'water', 'moss'), transition=0.0, raggedness=0.5, amp=0.2, shading='basic shading', detail='low detail'),
     'ts_grass_forest3': dict(lower="shaded forest floor: dark moss and a little leaf litter, " + CALM, upper="soft meadow grass", upper_base='264a9b50-d544-4a09-8f08-0d02e3615970',
                              fams=('forest', 'leaf_litter', 'grass', 'moss'), transition=0.0, raggedness=0.45, amp=0.15, shading='basic shading', detail='low detail'),
     'ts_water_grass3': dict(lower="calm clear pond water, deep blue, " + CALM, upper="soft meadow grass", upper_base='264a9b50-d544-4a09-8f08-0d02e3615970',
